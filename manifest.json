@@ -8,6 +8,14 @@
     "category": "Live TV",
     "versions": [
       {
+        "checksum": "2636a7806f9a79a8dac55b9d7b9574eb",
+        "changelog": "TvGuide 1.1.0.0 targets Jellyfin Server 12.4 (plugin ABI `12.4.0.0`) and .NET 10. If your server still runs Jellyfin 10.11.8, use TvGuide 1.0.3.0.\n\n- Rebuilt the plugin and its runtime dependencies against the Jellyfin 12.4 SDK. Migration testing with an existing library verified guide refresh, custom channel retention, and HLS playback.\n- Updated the README with source-library setup, channel configuration, encoder overrides, artwork formats, and manual installation instructions. Live subtitles and closed captions remain unsupported.\n",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/mattboardman/TvGuide/releases/download/v1.1.0.0/12.4.0.0.-.TvGuide_1.1.0.0.zip",
+        "timestamp": "2026-12-11T16:27:59Z",
+        "version": "1.1.0.0"
+      },
+      {
         "checksum": "b27917a4baf4c1f488b3e163b2c347f6",
         "changelog": "Release v1.0.3.0",
         "targetAbi": "10.11.8.0",
