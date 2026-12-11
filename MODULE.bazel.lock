@@ -34,8 +34,9 @@
     "https://bcr.bazel.build/modules/bazel_features/1.3.0/MODULE.bazel": "cdcafe83ec318cda34e02948e81d790aab8df7a929cec6f6969f13a489ccecd9",
     "https://bcr.bazel.build/modules/bazel_features/1.30.0/MODULE.bazel": "a14b62d05969a293b80257e72e597c2da7f717e1e69fa8b339703ed6731bec87",
     "https://bcr.bazel.build/modules/bazel_features/1.33.0/MODULE.bazel": "8b8dc9d2a4c88609409c3191165bccec0e4cb044cd7a72ccbe826583303459f6",
-    "https://bcr.bazel.build/modules/bazel_features/1.33.0/source.json": "13617db3930328c2cd2807a0f13d52ca870ac05f96db9668655113265147b2a6",
     "https://bcr.bazel.build/modules/bazel_features/1.4.1/MODULE.bazel": "e45b6bb2350aff3e442ae1111c555e27eac1d915e77775f6fdc4b351b758b5d7",
+    "https://bcr.bazel.build/modules/bazel_features/1.47.0/MODULE.bazel": "e34df3cb35b1684cfa69923a61ae3803595babd3942cd306a488d51400886b30",
+    "https://bcr.bazel.build/modules/bazel_features/1.47.0/source.json": "4ba0b5138327f2d73352a51547a4e49a0a828ef400e046b15334d8905bf6b7ff",
     "https://bcr.bazel.build/modules/bazel_features/1.9.0/MODULE.bazel": "885151d58d90d8d9c811eb75e3288c11f850e1d6b481a8c9f766adee4712358b",
     "https://bcr.bazel.build/modules/bazel_features/1.9.1/MODULE.bazel": "8f679097876a9b609ad1f60249c49d68bfab783dd9be012faf9d82547b14815a",
     "https://bcr.bazel.build/modules/bazel_lib/3.0.0/MODULE.bazel": "22b70b80ac89ad3f3772526cd9feee2fa412c2b01933fea7ed13238a448d370d",
@@ -51,6 +52,7 @@
     "https://bcr.bazel.build/modules/bazel_skylib/1.6.1/MODULE.bazel": "8fdee2dbaace6c252131c00e1de4b165dc65af02ea278476187765e1a617b917",
     "https://bcr.bazel.build/modules/bazel_skylib/1.7.0/MODULE.bazel": "0db596f4563de7938de764cc8deeabec291f55e8ec15299718b93c4423e9796d",
     "https://bcr.bazel.build/modules/bazel_skylib/1.7.1/MODULE.bazel": "3120d80c5861aa616222ec015332e5f8d3171e062e3e804a2a0253e1be26e59b",
+    "https://bcr.bazel.build/modules/bazel_skylib/1.8.0/MODULE.bazel": "2fb3fb53675f6adfc1ca5bfbd5cfb655ae350fba4706d924a8ec7e3ba945671c",
     "https://bcr.bazel.build/modules/bazel_skylib/1.8.1/MODULE.bazel": "88ade7293becda963e0e3ea33e7d54d3425127e0a326e0d17da085a5f1f03ff6",
     "https://bcr.bazel.build/modules/bazel_skylib/1.8.2/MODULE.bazel": "69ad6927098316848b34a9142bcc975e018ba27f08c4ff403f50c1b6e646ca67",
     "https://bcr.bazel.build/modules/bazel_skylib/1.8.2/source.json": "34a3c8bcf233b835eb74be9d628899bb32999d3e0eadef1947a0a562a2b16ffb",
@@ -63,6 +65,8 @@
     "https://bcr.bazel.build/modules/googletest/1.15.2/MODULE.bazel": "6de1edc1d26cafb0ea1a6ab3f4d4192d91a312fd2d360b63adaa213cd00b2108",
     "https://bcr.bazel.build/modules/googletest/1.17.0/MODULE.bazel": "dbec758171594a705933a29fcf69293d2468c49ec1f2ebca65c36f504d72df46",
     "https://bcr.bazel.build/modules/googletest/1.17.0/source.json": "38e4454b25fc30f15439c0378e57909ab1fd0a443158aa35aec685da727cd713",
+    "https://bcr.bazel.build/modules/icu/78.2.bcr.2/MODULE.bazel": "4517d874eb0125e075b28aed61e22b434e2c47602a5356a5e2045038d66ef460",
+    "https://bcr.bazel.build/modules/icu/78.2.bcr.2/source.json": "fad8fbd03bbfe02245d6b4183b9ce23e76f9c1670ffa6e3878dd089b4bccd9c9",
     "https://bcr.bazel.build/modules/jsoncpp/1.9.5/MODULE.bazel": "31271aedc59e815656f5736f282bb7509a97c7ecb43e927ac1a37966e0578075",
     "https://bcr.bazel.build/modules/jsoncpp/1.9.6/MODULE.bazel": "2f8d20d3b7d54143213c4dfc3d98225c42de7d666011528dc8fe91591e2e17b0",
     "https://bcr.bazel.build/modules/jsoncpp/1.9.6/source.json": "a04756d367a2126c3541682864ecec52f92cdee80a35735a3cb249ce015ca000",
@@ -116,10 +120,12 @@
     "https://bcr.bazel.build/modules/rules_cc/0.2.0/MODULE.bazel": "b5c17f90458caae90d2ccd114c81970062946f49f355610ed89bebf954f5783c",
     "https://bcr.bazel.build/modules/rules_cc/0.2.13/MODULE.bazel": "eecdd666eda6be16a8d9dc15e44b5c75133405e820f620a234acc4b1fdc5aa37",
     "https://bcr.bazel.build/modules/rules_cc/0.2.14/MODULE.bazel": "353c99ed148887ee89c54a17d4100ae7e7e436593d104b668476019023b58df8",
-    "https://bcr.bazel.build/modules/rules_cc/0.2.14/source.json": "55d0a4587c5592fad350f6e698530f4faf0e7dd15e69d43f8d87e220c78bea54",
+    "https://bcr.bazel.build/modules/rules_cc/0.2.17/MODULE.bazel": "1849602c86cb60da8613d2de887f9566a6d354a6df6d7009f9d04a14402f9a84",
+    "https://bcr.bazel.build/modules/rules_cc/0.2.19/MODULE.bazel": "d5e0f05b63273281a16654eb6b1a8742a75ec153ac8b4f0419949d6e401e46f0",
+    "https://bcr.bazel.build/modules/rules_cc/0.2.19/source.json": "1ef48cdbd7aa6238015189b582d3d74ef0cbea3cb3e2cb259d782463f570c14a",
     "https://bcr.bazel.build/modules/rules_cc/0.2.8/MODULE.bazel": "f1df20f0bf22c28192a794f29b501ee2018fa37a3862a1a2132ae2940a23a642",
-    "https://bcr.bazel.build/modules/rules_dotnet/0.21.5/MODULE.bazel": "a4c0775561057593dd851c7f59f334336d73eb291eb9726e805d0466570bb0d7",
-    "https://bcr.bazel.build/modules/rules_dotnet/0.21.5/source.json": "f7a44e6aacb939042b8c0e3e9819d745a05228a283db369299ecf714cbac5608",
+    "https://bcr.bazel.build/modules/rules_dotnet/0.23.0/MODULE.bazel": "ccdcbe1e2008e93a582aa035771bcc1c0e21f004f0d2e48996246b64c40cb460",
+    "https://bcr.bazel.build/modules/rules_dotnet/0.23.0/source.json": "feb5e8e8bbe6de840a8d751dd16a2c094c1e7971df097fbac50b968eda2f3e32",
     "https://bcr.bazel.build/modules/rules_foreign_cc/0.9.0/MODULE.bazel": "c9e8c682bf75b0e7c704166d79b599f93b72cfca5ad7477df596947891feeef6",
     "https://bcr.bazel.build/modules/rules_fuzzing/0.5.2/MODULE.bazel": "40c97d1144356f52905566c55811f13b299453a14ac7769dfba2ac38192337a8",
     "https://bcr.bazel.build/modules/rules_java/4.0.0/MODULE.bazel": "5a78a7ae82cd1a33cef56dc578c7d2a46ed0dca12643ee45edbb8417899e6f74",
@@ -211,111 +217,6 @@
               "urls": [
                 "https://github.com/pybind/pybind11/archive/v2.12.0.zip"
               ]
-            }
-          }
-        }
-      }
-    },
-    "@@rules_dotnet+//dotnet:extensions.bzl%dotnet": {
-      "general": {
-        "bzlTransitiveDigest": "3NFH9+PfsEdlRhZtq3iPX8FRGmmgowYZvWUuTyxUYdw=",
-        "usagesDigest": "xeHFfsdK9OppLZ5E80nrDXl4oPZ0bMRxB9HANzH+IpI=",
-        "recordedInputs": [],
-        "generatedRepoSpecs": {
-          "dotnet_x86_64-apple-darwin": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "x86_64-apple-darwin",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_aarch64-apple-darwin": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "aarch64-apple-darwin",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_x86_64-unknown-linux-gnu": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "x86_64-unknown-linux-gnu",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_arm64-unknown-linux-gnu": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "arm64-unknown-linux-gnu",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_x86_64-pc-windows-msvc": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "x86_64-pc-windows-msvc",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_arm64-pc-windows-msvc": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "arm64-pc-windows-msvc",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_toolchains": {
-            "repoRuleId": "@@rules_dotnet+//dotnet/private:toolchains_repo.bzl%toolchains_repo",
-            "attributes": {
-              "user_repository_name": "dotnet"
-            }
-          },
-          "dotnet_apphost_x86_64-apple-darwin": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "x86_64-apple-darwin",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_apphost_aarch64-apple-darwin": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "aarch64-apple-darwin",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_apphost_x86_64-unknown-linux-gnu": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "x86_64-unknown-linux-gnu",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_apphost_arm64-unknown-linux-gnu": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "arm64-unknown-linux-gnu",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_apphost_x86_64-pc-windows-msvc": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "x86_64-pc-windows-msvc",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_apphost_arm64-pc-windows-msvc": {
-            "repoRuleId": "@@rules_dotnet+//dotnet:repositories.bzl%dotnet_repositories",
-            "attributes": {
-              "platform": "arm64-pc-windows-msvc",
-              "dotnet_version": "10.0.100"
-            }
-          },
-          "dotnet_apphost_toolchains": {
-            "repoRuleId": "@@rules_dotnet+//dotnet/private:toolchains_repo.bzl%toolchains_repo",
-            "attributes": {
-              "user_repository_name": "dotnet_apphost"
             }
           }
         }
@@ -577,5 +478,413 @@
       }
     }
   },
-  "facts": {}
+  "facts": {
+    "@@rules_dotnet+//dotnet:extensions.bzl%dotnet": {
+      "dotnet-sdk/v1:10.0.100": {
+        "archives": {
+          "aarch64-apple-darwin": {
+            "integrity": "sha512-DunHdPnGNgGERhm2fWyoKdcPomuZSbgI6AE4DDXtsS5MlBi6+OLvi6HcbcfTB9v1gw+w9Pl2ZgMqORxcCX7mBw==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-osx-arm64.tar.gz"
+          },
+          "arm64-pc-windows-msvc": {
+            "integrity": "sha512-PQPW/wYvd2mPthZhmF/i1EBwvjE/LVJkCrfZxNrHQjZaT+dO7OZv1RoDuf2a4HdkjWOGQdgsJDLF6gbqZ2JZrw==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-win-arm64.zip"
+          },
+          "arm64-unknown-linux-gnu": {
+            "integrity": "sha512-JPwrEFq4SEw0IT71esTmo2plkyQfDrxs8KQOwvX+otdt6FxLh7KlOBTRlOMuwSiN1QU81vUnaNec0KyUjL+E6g==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-linux-arm64.tar.gz"
+          },
+          "x86_64-apple-darwin": {
+            "integrity": "sha512-WVw8ZhpwWiVvUuA+Ou64Z1Otb5qj1Z9IcwTNu7dEo59OP6ZEWmDN7WvHjhL1HVLtWhg+pwoFYLlr7WH7g5WPgQ==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-osx-x64.tar.gz"
+          },
+          "x86_64-pc-windows-msvc": {
+            "integrity": "sha512-JLAzQYo5ae/9SbRlHvfrv/6yhHc7mVRdeNzmGoLlfzjbf6zbATxgm6FVc8By8OCTNjrkcIJKaEfzxhEQeMH7ZA==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-win-x64.zip"
+          },
+          "x86_64-unknown-linux-gnu": {
+            "integrity": "sha512-9426wwya8iMNZ/9cIk3jpdv2P4p40cIGWU3tuA5pCdLMip2GXVEFxywv0qomb8DGx33trGBAjLzPJysRa9EbBw==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-linux-x64.tar.gz"
+          }
+        },
+        "csharp_version": "14.0",
+        "fsharp_version": "10.0",
+        "release_date": "2025-11-11",
+        "runtime_version": "10.0.0"
+      },
+      "dotnet-sdk/v1:11.0.100": {
+        "archives": {
+          "aarch64-apple-darwin": {
+            "integrity": "sha512-bIl44KjySgS2mlOf4p7fDGjjJH5G4kr7SSDuR54s4SVrF/3wYm+INbnHQ3hMCLQOyyWr3Y3Un8mdBA2vHdtN4g==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-osx-arm64.tar.gz"
+          },
+          "arm64-pc-windows-msvc": {
+            "integrity": "sha512-gEb5QKcMV0KMCacyyeYYk5rxaVsGy6gPxTbi0tIwOc3J7tMUGTqqI6sgCWSAqp4ibZ9f0WbqQ1cYXzC6MeN/eg==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-win-arm64.zip"
+          },
+          "arm64-unknown-linux-gnu": {
+            "integrity": "sha512-z6JIuxN3YG6GhgL7W01m+ha3VGFWWTk30ZgvfyFC5t7XbXHEom79q5n4fEarQMPGcqsbV+9/olRJ7+WxQKVa9A==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-arm64.tar.gz"
+          },
+          "x86_64-apple-darwin": {
+            "integrity": "sha512-jpyINcTR7Y4wRfGgDlgxsCj7CQFh0ay+tuiyaILLeD/xirBPR4E0v1G1OPK+y7+ZlzfBjxfFaO83+5SpGgPWpQ==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-osx-x64.tar.gz"
+          },
+          "x86_64-pc-windows-msvc": {
+            "integrity": "sha512-XN2RIshIc/CQA4VI6+ikeG5cUKaxuXksosbauC/XSg1/HWzfWefc0l5JA91E83r11+1z7NO8pNDM6Ui1VyRSww==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-win-x64.zip"
+          },
+          "x86_64-unknown-linux-gnu": {
+            "integrity": "sha512-G+ycyi7GibHoAkW4TytTyUQdGqbazPLOsnSQdov/qVlU+lhb0nXe8xBp2HTVQ9m6nmWR/preLb2fNOxcD9AFDA==",
+            "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz"
+          }
+        },
+        "csharp_version": "15.0",
+        "fsharp_version": "11.0",
+        "release_date": "2026-11-10",
+        "runtime_version": "11.0.0"
+      },
+      "pack-band/v1:10.0.100/net10.0": "10.0.0",
+      "pack-band/v1:10.0.100/net6.0": "6.0.36",
+      "pack-band/v1:10.0.100/net7.0": "7.0.20",
+      "pack-band/v1:10.0.100/net8.0": "8.0.22",
+      "pack-band/v1:10.0.100/net9.0": "9.0.10",
+      "pack-band/v1:11.0.100/net10.0": "10.0.15",
+      "pack-band/v1:11.0.100/net11.0": "11.0.0",
+      "pack-band/v1:11.0.100/net6.0": "6.0.36",
+      "pack-band/v1:11.0.100/net7.0": "7.0.20",
+      "pack-band/v1:11.0.100/net8.0": "8.0.34",
+      "pack-band/v1:11.0.100/net9.0": "9.0.23",
+      "sha512/v1:microsoft.aspnetcore.app.internal.assets/10.0.0": "sha512-JBHsVim3NM2CvB+Ud9TOnEAsEvfI4cZHnEq5cBwNFMKlkF0WUHTOjH+y/mRhGeGriV+lJf0CkPpXNU6w0rYPyA==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/10.0.0": "sha512-HcTzMfT74z2wx5virCUA8AgviXAfP9LO3ToUmCIg9AMGK4ohrUwhfQWHK4EE2egpEk1jKvDe1ZPPlX9csgCMlw==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/10.0.15": "sha512-scmS5owAPL7EYn5egcNtAU4AbuMFmOCkpf26W9m2GRgosPd6bL1KurB4jRADbfc0jOeBjuII6oxK3/EnOUBstA==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/11.0.0": "sha512-T9BWMgotaWwAXEEVKvh+5ShetSaGVkGPnb9KTSJn12kOy7fsta1S/l99min5DOeeTdXQnz0M1CwoVwHS1iWBCA==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/3.0.1": "sha512-WlsoQyUrygTLB389vvp/ORtgQlVq8l2fhFxA9kQ9L2QiMqNgVqycOUZkauc26Knf2uJ34XtrDj2q6zM8lNnRwQ==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/3.1.10": "sha512-yojrAwINItqiOp1XYc50AakRLEnJTOLSgCHdWMECI09NB+25i2eL/gaVcGfC/1986bsGGa/Afd85tcpFsuUnSQ==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/5.0.0": "sha512-WUXyfm24FMcGI+nADe0wJqBnQcGmtqrjhbJN+W2M9RZOc4TtUJDmmvpQabHwRWYQNoLjTJn/825gs5UKksOMog==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/6.0.36": "sha512-7hUCPQ2cFc920o+IO1kkTolILrJ1ozLiH1ppUQVFxSQ94z2A8t41KCxUOYxEHwoaDqKWJ0LKjDMSGuU113DVzA==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/7.0.20": "sha512-ySX6TZFi1eSJj3c3JIroCLzHbZkLmr+fgeQ78AUYsOUhjKKw7qliqRoMKx9Uqc/qMMkyRpSBcwfJ7X7vWYbPeQ==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/8.0.22": "sha512-ba3CvondlctoGshrN0AwqJ/Y9knc1gQ21VK5Drp/w+M6rw9pxT81g+kcKLxj4mxNeFuF32cGevycVLILkDyY8Q==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/8.0.34": "sha512-U8ra1o/i+Sfb3QF30/f5MKfc7UVymmkhUd67UDxdx2cqZdMrX4mKS7ongx3mbRQmlX1YNnyUaW9IOtje/YTumw==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/9.0.10": "sha512-DZAx5FDPMkz/cn4IWhivgBWLnzZw4qDhnFKTnumNeNVs/2PK0lrF5TM4bKYBSEf+tBXdMVkDKcdq8NFUfj3UCw==",
+      "sha512/v1:microsoft.aspnetcore.app.ref/9.0.23": "sha512-tTUJLRivsRqJGITvyAYp732ZU5byuuaFOx4dbfl8sOpIkCvUckkpjL+occOQmeTVOMo0PIjE18biHqDdewwETg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/10.0.0": "sha512-uBPQl1tUd5cQKN9UdCUnJ0VG/iY8bI8WeTMprmqC+mBA0hgylsZjLUJfBc4I9EPMxNFOBQJwRjQ/uzt1s5FQSA==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/3.0.3": "sha512-NXATfeNJ2b3/SslsI/LbXIp1AaXM6yoKnEJQA2SW7LawfU+evBzoqgbcXap2AGRt1W+9VjavqaJCER+ilxnq9A==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/3.1.32": "sha512-Cgzc3B2gBawYYV1g1FVEVg0k9hotwGL3SPZ4ptGegs0Q6lOoIrLB7j+Vb99pTBmVs3NQs5IJeVzIaTvJ+g0Orw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/5.0.17": "sha512-qOm4eEGPVMVd+z+CGo2C5l2Qss7hoWREpLILBhbAzS0B3Lb1pMyX7prz9R0l6WUuyeKoKRff2hIWfI69vsURhg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/6.0.36": "sha512-lAAx+xfzVq7nByfQlRKcVTRElpBk6Q2RF7ulx600kH0mk1Dy0J5/0IxEkwi+K5pEgjjCrGs37Uhc82mVwF8iUQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/7.0.20": "sha512-7alEgdaS+JmhsfvgZWcOGEOWfL20TFShwkbpbRtiyXjXzMV6JHVER8s3n+tV+Bep85ME+FRwZh21YK+Nx33aZg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/8.0.22": "sha512-CTF5PhMx7VYISqTKYU3FMZMi+d70p0TRHh5vYuMRZi0piWZjxxH4f9ZyFb1u/URrW4V64/Rjjepj/S4jEW30iQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-arm64/9.0.10": "sha512-34kgieVQ5KIKjCoWeruEt9SNSRORiEozianOx8Ah173B/3fMhfMo1Ltf7JL4BR4Y1J/Chz95CLfnhUww4/UAPQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/10.0.0": "sha512-jwynqne1410/fXvhegoJxfjq9JcPxvYqpS9OePp8yVsjnCd2x9IHaik/iAHQmqFbIKgVCpAPH9/i8hfMGumnow==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/3.0.3": "sha512-MAWauBKz6sv6j/PXjSR0ow50GwZh8QlAY2vRlyN/MpcYhr5xf2UBt+P7g03MjGHCFImy3xBmt7gMvoDsen/gRQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/3.1.32": "sha512-J0LbOrvRX/QJC+XSPM/v4v4b/wDJc8UKY9k8aR7mOYk6MfzkSuwc5Jz9yJzl9LCYuDb3hWYuYTZA+o8OqnZNZg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/5.0.17": "sha512-HGXmMdpWSkhLkskxer6nrd7HVqGgpiGcxTOFpJgsucBEuiy6LXHFPQ9micU4WiAuosV52Qc8sVBmnhGeCcwNTg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/6.0.36": "sha512-9jbPtXNsHUDyCWC11sWWyv6ao9aLRvdKpM57sxvhjWeOiLt93QwAagV8uDQ+1ymXkL9IfautWREGntn6KaW62w==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/7.0.20": "sha512-/Ht9KgYt/xsW8cgzCbvFjsjGElx24r55BVGsrQSA6VLJMRvrZLwU6lLFuY1x0CfF5ALs0Uva/jCxTtt+zggaYA==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/8.0.22": "sha512-53wgkMj76mdoNGwwrtwxaVofv9pwUDDyqxDpkLB35nqaE9+9QwPUyJLdQCopeBlmyl7J5HPkWFcccMV622+b0w==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-arm64/9.0.10": "sha512-vBa8K8o9jB2NYvyYaqSvcQRSnlBBwRSvnqr5I5vTERBwwsVm/rnujSJyoYP+myRd8kB5UB+uyxVkR/rJYMb/7A==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/10.0.0": "sha512-4m7+jTuPtHvA5EGAWArBHUvRyNyLT59DRSMZbnKmA+Okz+B+WyiJDf81NefDfbCxuVRdsaoaM0NYj1BHQ1Z2HQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/3.0.3": "sha512-jJYE+eZjILELbummWUpew6J2X0m/42fHn/rSTlgrKx4xy4NFm2jbmkpVmLq8B2jZpVum0gEpHj1aTFRfl+OgoQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/3.1.32": "sha512-CiDKX16Vbv4fy7I3HyPm7OKyhz6v61idhaDEr1kW0R+ZGCsV2vTNC864OzbovBL0Pmfb/qYQK7Ly4k5FsiVfHw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/5.0.17": "sha512-ZQsaMSvv1ygkbU1O5Ns4wlwu4BSGG/5fVSn82wozqCyEISmDNCQyh33iQgadLNefEQWhHUsdcFYb3OAYdfFSoQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/6.0.36": "sha512-dWFq/5WE7bNe+fYJrpzWihcBkNGM4cR4bRv23bYxmzdTV2pngiDXu1XBwUWpDgCNeL8eP0BgFOQ4Ra9NNXaLpw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/7.0.20": "sha512-wh25bBNZosflPj2pcbIMB/fttuSFCvWn4N8XmDYd6XA91RpRk4GkZx505PmC+kpfU2FgM0N4zWgqnjcrifp6Ng==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.22": "sha512-UMZdvR9Ni5j07LaQtYX0G9I3ZwbrgnPhAKmZTejJI8bxycrSpozrhpe36LdTYI1COqlK8Qk8yaPqCn+Me3QbeQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-musl-x64/9.0.10": "sha512-FPeEQrCGtDGwumZ2tZXUBqM0fOVUTJy6JjXdYSd0cjkXkWWPm2vDPYumvccgzuSF2RqZ/xct9qOF4Y+FKaeKqQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/10.0.0": "sha512-X8NccILKj/aEVjz1Gt50zGlRplIHbI+H6uRv2yFY9KioM+sKMgdbNTAsRp9QG4aw5RGA9IhZYxcHCQb8ATc+XQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/3.0.3": "sha512-RD9dLMTl9G8p6eUkLLgFcU+deW+CFO6uJ0+5R1gS7piUQEPTuSDjVtO/NCGaWPC5rdgyGp82D79cmD5lW2yT8A==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/3.1.32": "sha512-pc/0skPzojvKnMMgUueo8aHwmdfF7oLrcmbtScSDi3eT6MejvwzzBVp63lgcsGM+OVLyojf79iBAicd/b7ykCw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/5.0.17": "sha512-mDNoNuUVQf6fYNqgupRzjgbLPuqaj1dbTc01tY3g34TW6ARLtpnTPS8ur4ayMoNnlsQLpoy+Zi7ob0K1dNIZ0w==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/6.0.36": "sha512-c/rCzvHPIQ7Es9YECSisSXAS67S+T5BWp8AgwSGxwpEgr7z3mShbhKNsMtWE+F6kxncIwzyCFAvdKKV5zuGoOw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/7.0.20": "sha512-DC+IasSvYfnFkrcT3gnq08t0iVKmIPmxEFrvITw3qdwH9Y5kz9ZEI4xgcQBIbrzUcE+z/5rwWVhATcxNHgaAWw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/8.0.22": "sha512-06CGHJmuQ1VRc+y81gXi+riubWwPC8dN795z14vdlN8Hzg9vcmSSPwCjYU/cHonN0EA6pnXXfraz4+P1hUeQiA==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.linux-x64/9.0.10": "sha512-tRqIuT+Dh6ZGPW0Wj4d1xEn7KQRE+/Zf+IUzu/cedwuYL7C8hd4cFmv7GyOlE1WZLhkiv/T6O+dKCdzO4OGd2Q==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-arm64/10.0.0": "sha512-tn0bDgKsgZOCHkkpIRfO1yzM080LcPxMUhtaHEXcOpWNtZqmqRmyC7zfiaQPmzdKDgJU+urZOJWq+HvL9CCJjg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-arm64/6.0.36": "sha512-bBaPwnTViUOUer+qW9IB5Gzrv6Ha47od8DMiCho/6GtFjUi8NeDtj8/HFjApo3JZWBzBAW3xkK1MD5QFthDJCw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-arm64/7.0.20": "sha512-PnxpVZP/vcYJrJFxyAafetPeEcG+jzyT7LnKkWPPDLK7geSktcfefPYsZ96AIMhs8MUeOXYUrQd3luOZUo2tJw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-arm64/8.0.22": "sha512-hnCPWSYSpkO0W/lke6vsVnUYZwh9UX8yqi2m4Kw3cbfoXSJjYH2+cBRQYuN3kN+FTZgKu9Ip1BVwmZREhMY0jg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-arm64/9.0.10": "sha512-dtl0t5l+FX3XcXBhZChlNCZlEKQtNA14/VDG54z6d74OOwpygN+IxVI/q5awpwnZU4hNsTo4FZWXFZFzkF5f9A==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/10.0.0": "sha512-xasWHsXTFRyUCMa6t22nfqwNeEh5hwLvLcXNXDAt0EGbYrV2YlehkaHRwsAJLqyA7XwTrUmyqMk0wUCCGlUJmw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/3.0.3": "sha512-HotMqTD/tTUSzdoDlFa0a42eZHdBJgAPm/EBHCsvX+Vxh93LBf6P/6CFsMhpuuly7lh3YcMhYuT/GucAtxd8zQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/3.1.32": "sha512-X7T+RFwnoDyFBe9+HzSqJ6MdqMEKrZBAZBDYhxhiKuR2St191gUJgbd7Ok9QpOHwrCaoYV9hysljG38k0VWLxw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/5.0.17": "sha512-CpsTwPpyC8vNhPLdruZhxe+ffDASsDsvFjLGQ6vvcRwCYGpzJoQ7z78jWHhfcXbh2rKUq67ve4LWiIlEF58kCg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/6.0.36": "sha512-YJRtVo8VZ/K6qwuyGHlGrPfqVhBZAZ4fk6+tLNZPREZM3l3EjjcrjWat2QL2WZF71aFioZVQScTzKEMfIjOZlQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/7.0.20": "sha512-MJkvhC9b1UXuA2C546UKTJ+wIV5z7QQk+lsXLe8R6g9BjVvN/NUItu9H3hylGkL5Yf/oBLmlPYVUjYuy3x5/1Q==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/8.0.22": "sha512-56rBSqyRmg82QHmFHvGLCAsmaZZ+hkwO7pGRLgH00OLU2RqqgcXVnIogDHp5DI5bB6lqFnen9E8E155mTM28gw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.osx-x64/9.0.10": "sha512-59O6WHQ0qD5Bcasqf4gSgdvQSZAHwzpMyl4q320J+NOw+wkt+C1A3PbdGpFQDXKTm4b30K/wwhgHWIxDeP8fnQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-arm64/10.0.0": "sha512-GdcFzW7htuHsledWiqNj8MYUCUpnbOtcze0jVDnfFzYny8jmTAKk4SH9UB+r/TTFqGI45dzrSb6Jqx8Hj+W0ww==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-arm64/3.1.32": "sha512-ME5y8L40XafMwpsTay6peXu4CtvWU+5onUnItr6YzPRJPJYvcd9h1pvBGeBbjuv7IV1Zt07zcuLBE+S40HlRXQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-arm64/5.0.17": "sha512-dZajijsKrJJhOwts64gw4UMap0BwCW2+jyKVwkMPG6KypOosIoEn1Gg+XAWdo3GhBrqYvQ5XkPM1r63GglOqtA==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-arm64/6.0.36": "sha512-oqI1Ilt03mR/4Y4VDNMeYkr5hP3YafBi0h6piSLMXPTCaOgkMHsU6xSpJW5CMTwOCEwREfMZxr22g/meL0uJmg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-arm64/7.0.20": "sha512-tt3EyI0qpyqwaFqtbG9+4BP7sukzjjheZ9/Cb/uO+CXxcep/LrKJW/Wc/wBKmkkIY/NnhJQ+Kwdjs6xcHVVO+w==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-arm64/8.0.22": "sha512-ayoV3Etv3YITfRDlutZYSWe1jWNfQe0gUGAjOBxvmdBHp0ixIKOmNkfOdzHLBppRIcW3pkPES57Xs+r3INXLoQ==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-arm64/9.0.10": "sha512-PnMUZ/8D1M2EQ/Y90ZYLBsloPYaFhsrTfCnXooDk9ncFO4fEQ5m4Wyr22Y6Fcd8wMaZ6qeTIvHrT8nxkqy45fw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/10.0.0": "sha512-sFadl/LMITcaxnci2Vrvjezfhd8bOh/2Nseu7oU3uVKxfVAS05V9iV1m2QEDslcd1Zg2DS+HlhEWgxnud8l5Kw==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/3.0.3": "sha512-Y/So/PcccsoBY9QQuDIJLQamNKgBELmGWpZmdIyoXP80+TUqddM7r+BW51HZYheOmoKTh4YBECK7TUNVXCJZiA==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/3.1.32": "sha512-8M5j6phvShGe10B27UVVXdKvMRyJ1Xp2iKBpdgB1UlrCTB5oGoIgQeK82j2iNwE+n+R0mL1CbTYrnib/mRFsdA==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/5.0.17": "sha512-jIZjwj5feyF7p95M0hosArKnBMajc2Zy86UIg6YUcR0mJkcbPpbS+ReLn8hY6Hkml4uJcQZs9ssQOPyJ97AN8w==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/6.0.36": "sha512-XS0rzgotxL8fojceQ7zeYlmVRqSqRuP3SMJymXpIS45R8dnlpEooDfjjWRMAvyWkscmAmXQRI4f/UItGsTND5g==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/7.0.20": "sha512-H9YZkbflMTqW04B9XpumTZwyNaFgtNnBxCTzM93XYNFPZbE6nbhuCUz7c2bdF9M3cZJzbm/4ITWFqBLoTMrqbg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/8.0.22": "sha512-CL6gz7brE8sj5G4Z+G4zlNT/58jkhWJVGIiQ2A2RJQV1csuzZhNg2+WwGsW1rptCN9Wz3cvDKU8h1aWl3sz6Pg==",
+      "sha512/v1:microsoft.aspnetcore.app.runtime.win-x64/9.0.10": "sha512-CSu9MZsgF8JosvF4gcYcupqOhMPw9MQZVCC4o1rEVeNHd8xuBrNYLTHfG+fhM0/HHHXPG7FinGOfFzVeKMvJOA==",
+      "sha512/v1:microsoft.aspnetcore.app/2.1.34": "sha512-SIOjTfqVrxUu6Ov6YTO2Szq4qZ/FWjX0O4pFPz+bV6BVC5PJCEfkSrGE26rxuGENVMCuU6nNehDrpa/7rqhk6Q==",
+      "sha512/v1:microsoft.aspnetcore.app/2.2.8": "sha512-tN5tV4OSYlw2Rw2AJVV2K2irF6ijReRgm0sQMuwVyR1+D8d6rgiZggGs/6QCut9mo8xtcH12g9RJmbpQwDJbnA==",
+      "sha512/v1:microsoft.aspnetcore.components.webassembly.devserver/10.0.0": "sha512-OQzchy+EYMYDcD75s8pGALGcB0+cJd+sAS3boejp6lLZoFHNWh2DwiHm0+CNVCcT3RML8BPcvyrCOm+iZj7nPg==",
+      "sha512/v1:microsoft.dotnet.ilcompiler/10.0.0": "sha512-XXkdkHkgVPvAmXDeP3HIpDlNTswlsK9fuIkPHVDYcmxRuFnEEc/1yEg+MikjA7+fw6TSy1AqkNdcyrjJjag48w==",
+      "sha512/v1:microsoft.dotnet.ilcompiler/9.0.10": "sha512-KjFCN1IHZ/SOBKfyndUy9ULvqFNUMNtNlHngaFUOq65gGemr04LmqQNHt8WnfDZoJoxrSs2jygW80R2Ui2HJcQ==",
+      "sha512/v1:microsoft.net.illink.tasks/10.0.0": "sha512-nmdgBAyTi4gyuP18U9I7JhVSC31+mZyyQQzmldKxkaVQCB5mcPjgvnfkJCQjN84VRFE++hXW0xBqPSbUuny0QQ==",
+      "sha512/v1:microsoft.net.sdk.webassembly.pack/10.0.0": "sha512-AbJQuhLTMJ+x5wSzgWtPqWEUTcLFAqes/zj1+qvIJjEg5YBg+EbptCzNF9wUsRPuCSGacEMuT+fTo/T5B6ss/A==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-arm64/10.0.0": "sha512-UkVobkMgbeFCpcgTV0TvMUTzWlI5G4Ha1OlS26HKDzdY+AEhJ7UcymZ7SR16W3mw6mRunKiQtXuwtN+fZ/jE1w==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-arm64/6.0.36": "sha512-xdAL8+k9u+N9DzTzeALpng5956ntAzSS+/dYsXmAowVuxdlMlbiOmfDyh0V67YB87qqE08y0wBzdq+Hw3yUkaw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-arm64/7.0.20": "sha512-hR6BQ19osMSIzMMaBC/XF9VU4yKhjjAwEp9nEBwNmOrAQfkVRwG5Td+gLhRiOMW0pY5/GjXLlwziiFQ2ksZqaQ==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-arm64/8.0.22": "sha512-uvrxZdnGkTnQg/ZPhZ8IzvaOE8LC7npFutwrBoIJ4yeMDoomCFbVXkDbN8CRpHbSgABS5OwKcvrYQM6V7NZ5fw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-arm64/9.0.10": "sha512-/RhEj23nJiFv/tbazben1tUi8c5G11xe+A9SF7eQ12El+3+M9ALl/0vPz8KKg7qmNaRPS2cVOiEKWavLSjbRog==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-x64/10.0.0": "sha512-+jM9DkV8UdrLkm6PyfbUpRJLOC1pVfDHlKD9gXU/1fDkFpy7q8RSnQ5GCbxL5o5U7q6lfh4rQ5FsCD0fJC+zYw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-x64/5.0.17": "sha512-rsOw83co6NSeSxjofxTLardV3TxSy5us+Gs1lpIXHYVhk9Dj8XaNBHLzSgiy0CFpjvuTUiWiXNs8+ymr9SPsQg==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-x64/6.0.36": "sha512-Iyu9ynAcIOoiBMLm0j/9nSl0PWQGNW/ba+87hmu90vH/8Dx02waeAcFJj+jN5xNZ4NesUCLiYt1xDyh+QeQyaw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-x64/7.0.20": "sha512-Ydi2yUhYl//LrXMYWtr4YKxwbz/M+qNI4VJG1zgLRBBu2ZLvHULKOMMtiUJYYHV692jbkENGGFUUu3E6JiCrYQ==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-x64/8.0.22": "sha512-izDMpYJr528yWoj9UwXJlRY7SA8wDkibuhtq6t3oOHLE3DrzJB8UDtpYx+f0Ampal9amYG2sOgMSHvqA1Xed9g==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.linux-x64/9.0.10": "sha512-HY1hQ4SjivI6EbNgCpxjvGTTarZU71hU2VQsD15jsGA7eBR3uADrf1XopYzYI1IX18pJuLquJfYa2UtzAbyGKw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-arm64/10.0.0": "sha512-lno9hyxtY9nPVBi/VUZeLS7ARDEMBJDI2gTp6VlnbPIJuYTyUYOD/tyo6bwHG62Ie0Tifm5gzR856jgiMvV6Pg==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-arm64/6.0.36": "sha512-7NLa+YPCk3zh+LGMla5Ffl2Sslis5MvHG0Ngjq1jVXHqIMukzM0FgWkhTDC5NaGM/foQOL9poMm0+v+I9ozTuA==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-arm64/7.0.20": "sha512-Qzruh84k89DwZQaHiIrK5WqRD+ScoNGbX0xvG1d5OPO0fnJod/nmPhdYo/9AXobTpY9WYpfEVTcGGMjGncwfMg==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-arm64/8.0.22": "sha512-pWvjShXugv3pUpqFaV9l2ibzGa0w97Br3xfxjqOugSQJMF5JTbGWY4OqNG7i1dsAjuGAZquqvLiC4gEGyxXFog==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-arm64/9.0.10": "sha512-G6JZGWnodWOaXDLNduFWjuTrDRUvKnwLQnNcXRbH/HanYxkXJcGb4FEg7T/HxG5WFzK1aSb40CRZJzs/nQ+BwA==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-x64/10.0.0": "sha512-A8Zm2HoUc2fV03HqemG6BProBJYIa87mzjbBvKIDXMshispBmeVfbsEQGoJEst8KKi2vLttDX42qJdEB419eTQ==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-x64/6.0.36": "sha512-fmv0OenPlfWVvYHaH8Lbe9ReSJB/X1pdxgyVqS1d8LSrRVtuCrL7Q2Xc+SqTzBCwQUSK+3kFQoS/jyVeddTyPA==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-x64/7.0.20": "sha512-H2xNMKpVvdUDRDGnEecDq84wPWhhjL+ls4W6QUOGwp6hoSMDOIXqUMPKm7gYlO4O0VCy93DYXx5aRXf9tVMVlA==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-x64/8.0.22": "sha512-8x9Vf7jhCEDN/PNGahlKVYp1g4J9UDsLfLu7BgUhEKhtnaVB8i0pc6hDGIYPeEz79sp2tZYcNw/ZVNOaY/wufg==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.osx-x64/9.0.10": "sha512-RoVubEeoQPK930leil3c2IpHI15696sp8pTsLj5svT/GNn6gEfzEvSqfXrPYSUwB+BcCTUrAujYEeTbzsutgrw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-arm64/10.0.0": "sha512-/h0qoO2NaKn3nyYXFiXJwUFvcrAJgZVmkK9dam1UFaDHwkPSufBsTx+wsO6YFtCgtfsDM0K2yNlsiIi2LflNIA==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-arm64/6.0.36": "sha512-igD8pT3ADrTJnXem+aFYUvjYUVPY57YnSpeAtwbqkika0VOWMriD29pFqMFV7tM6fEiQOerRV0aE9eIhLiM+dw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-arm64/7.0.20": "sha512-jbKk+MEWwNJ4l/ueJ8xoc/WOAnYawTohaMuRI67dMMldbsFMjtjNJXBqANioRgEJ/6648fiysvgat39io0KlBQ==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-arm64/8.0.22": "sha512-MuTyYcebLzfUcjTScTA+oCBOWn/9f4Lf3fhr4FpKkPKEKIkdsm1W0s20JI8aUQi0wUb1H8Zy1J/apjkFIjOATQ==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-arm64/9.0.10": "sha512-8eKvQ9LXOY0c2LNesJufNdO28u2eA58jxGlZ3uR06mkUWXDO7EfXddpPYSdvux/4eHhrb6t2SCf0T6NL8eYajw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-x64/10.0.0": "sha512-uJ/dGjqaFz9YEEe5trIQk7dktkVgs1KWHsd42zdoPX+POC5JIp/aS8JFNECQK9tQQEZfgNeUT0lqfPJyGpP5aA==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-x64/5.0.17": "sha512-VU7wgMafigPcp5fRCGwmMKAPIcyw6EkZr2Zbznx478TmvAQIOq0YZaxu0bNKPzMKJDmaH6RyQGT7xDFsSCPyvg==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-x64/6.0.36": "sha512-LnFU9J+ymzkZnTt3Q5/zDTH3q3dNhe+HP/OT24m7Zz8q2UURRF6KRYYhpdaxVyq+P+6y2Bg+2xJedfK+LHWwMQ==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-x64/7.0.20": "sha512-3xM+swE86Z5Adp4LM+CeadMROSgoCdQ3i+aiiwKv5JwXESeN/1cFQgIJjuXtZAmSeaop3eu64Om1+poD2YtWbA==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-x64/8.0.22": "sha512-QX2xQz6U5PlQstXQq5PHfgNioQc0Rmgz5chafo4qUxBZgQnzrwBadsa7fFy6X0wrl2J3c0U1+uunGsEtgYf5bw==",
+      "sha512/v1:microsoft.netcore.app.crossgen2.win-x64/9.0.10": "sha512-+K9+h7Y8go5wKq2xHchsmL7s5yRrCLoyLXeuujks7mo/3Dq8B2TITXCx1UiAhAY/zqxpcXnOygpGKdatw5Rl+A==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/10.0.0": "sha512-JlSAx7QpIcdz3iOT1NCBybZ0+R4MxV2vkRtyfsGBzIzVYqEDjrroo4A7BfxN4H4xplf4w7l/AeQRsaeTR2M2yg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/3.0.3": "sha512-6T+r7FjmaJOcWw8dIs0pi3KNo3sU/Ggk25rhsY5SYLS6dtap1k0fVkJHeZxXeXGckunScQ/XgKAYDPQ1iETXvg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/3.1.32": "sha512-kH1+TFUJTQOoUBrEFwHYNryf28OO4JF3xcOTbUN/8WGS3NW29oCqyR88RYKEOly7QThmGua/PNd8IpjC10vRaA==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/5.0.17": "sha512-/ytwOp85R5T/NTSmBL51+GlytssrC2Ov7CgZPJIWj/9u8pPI6unO1UZ219MrDZttGUWP1pHm7kJ7XaKbifjHlg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/6.0.36": "sha512-OlDeI3Y7Po0mhbfmb2zVCxaKXhPUIFGBIqRlbv5vnC7OQohief/31EPBNC0RCaEaayRjTv7P3CckkX403Y8Ncw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/7.0.20": "sha512-a+SvJNNVQMGWbTKKmDRS4Dc83WzP4REEk2doI3UjEMkFdsLbEm2Lep3vCUpb7mkkFvjYPMiFqNiNG6OGTuVaVA==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/8.0.22": "sha512-7kxDN1WM5P8d6xGtEzjSc1vXd8jad4hA4iU91PdbuxahfqhyBJiIiwGRwCffd3xD3xcsNcga/2r2jdZ3oOxaCg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-arm64/9.0.10": "sha512-/GcghB1kxtasfUwLoUc8kUWZKu0CLyFIIawTgejBsyxeViwyHjhBBq0DruxsRcXAw8FyeIYw41i7N4s4ED07Xg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/10.0.0": "sha512-buX4rr2ZZUjUfvoF3wlCSLUHEKpaFsSkx6+vAbG4uVNJANnUZM/1pc2nl9jg8THFIvIPfCQI3siK54nWsFnBkw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/3.0.3": "sha512-rwJyEcl3wwxCI0hyIOw7tHsCfA5v2NpZVa3GZSFa7/nJmtyZlTfWyuYAXxdnFzxSwU2DNYL3kYy59/4+9EF4hA==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/3.1.32": "sha512-8MAEJqAVpNSU/w0qKZFHvdweNdcIht3g0Of3gTEVqyR0R2ovNHCenSSfo5kAS8hfVZ1oxiEdTNdHrKmwq3vvRA==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/5.0.17": "sha512-H9co6YngYniZfzz8XER87mkQ03h2R1eR8NYKNZL1jEVnFQYHvPRZqN6pEhIhGVx+RiKhKDEGdHORFVZDVhTFbw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/6.0.36": "sha512-8BXWNjvA7BkhZD2dGx00Rfz7+FvjprTUnJKp3uLze83Wet0D/CcMn/22NSMq0JcG+DxulQgyQ8U88QadyQagMQ==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/7.0.20": "sha512-bCcmlaXLBmlScQ/HXkkLf1DYQtOjqet/dI8y2sNx1hu89BwEQc28inzi24PZ9GjYo3KyKvy7U17aldK8b2uYAw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/8.0.22": "sha512-Slonq8Ylt+TtPTq/45fMquLEgX4ijueKd5/76GgrOtQ/RcdpVjFThMWOIWXeIA3xbXBDdfDOAOZXx5CjHPIjSw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-arm64/9.0.10": "sha512-UcMs7QkbrdCCE83y3UXNyl8sHftlrjYXWpS01oDKkAXU5eHQGQ8QdwliYMd08CWMJNYl+KrhZ6JouLht03Kfcg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/10.0.0": "sha512-KlfgMF/55W4r33hu1KykghyeqLV0uSrBId4ax/Rrxpj8yelJ9E4iviSiLARrbNK0uDtcZk70hTKsQyrjpCMWcw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/3.0.3": "sha512-Fymy5EH69k06lZLcAzuvskwmmcyeZZmQwRrh0R13kAgPy1cH9rVfy77b1IDzkXxKNO7B4ANHdC80sfAiT8Wlmg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/3.1.32": "sha512-uglFvmuXerWDbNZuwx7ZJvvblKrMgMYcCr6r+un62yfkhx4OjjyuaAdFjSo40qpalR5QUMlqM+5xBERcw4+GOQ==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/5.0.17": "sha512-LY6e3dnNfEkk7mrDOxx0JY63sioI2xskstHwC1O2StNJ6QjVWE5i3xDPJl6s1DidACTvZvm16XDPqnR/cITNLg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/6.0.36": "sha512-V/yoD7xpW/R1jW3DDBLl7q7KCiSspzT4rCRgkMNf6CBFDEf1HzeoeHprpNbBz7NNMYKOWlG28Fm4uZ84LGX9MQ==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/7.0.20": "sha512-9k+5qHlL2/uiC5/crfn+Shv/93FV1E9oLFFK6nAs+/tUXL0olwsqpyEMUAdKdAoCgiTv50GnBjX/7jlp9bMmlg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/8.0.22": "sha512-SKwNIPbZ0/BJrO5n8of8pToU4e7MT9y+T8Fd5+HYf2WJDY99z2yTVTp8numWsEcsUdhRPmtOQ/KXopIhf4TeOg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-musl-x64/9.0.10": "sha512-N1q/arfVktI+TQQrYDrMIiiFcmvgVvG6c16jYYaI3M9Ca3pSR8CVrtHYGpPNliDLlNMesFwmqlFq3oiFZ4Crgw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/10.0.0": "sha512-cw4mF+MgWPuVHWX4obxmRa7Zkp7ULDS6R3MlB21d6+x5WuDrEbunt/vCPou5LML3RBEFpKYqFhjxL1M9D3QJMA==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/3.0.3": "sha512-GUhjsX3RrvzfRmGH7ol6VvVOVc8DQagZgolXuBNR0W9H/w3fGeCK32ZxZjQ1HS1qzZ1tloQPRjz1ba1MPqlkDA==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/3.1.32": "sha512-4eu4PWwNn8v1ddv6+fAZZ3DVazO/uAtfRalMVQWBVzilB0LZZoJ9PLuMiSyHn0AY+ARCqHJofWSHxSiWfC1yyw==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/5.0.17": "sha512-3x4x8sACczUaRusJAfZ8uG+lGxDSeeqb0d6PekygzgT44lQhaXKKof8yji3X4xH1JqHnprv1faChuZkD54OYNg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/6.0.36": "sha512-WRPkqMdz5pLsZTxXah0LgKwrGwDVc1jLxov4XKyqeCW1uAtPCTgf7UEAkFaFZufxmW8d+B0UbAD2u4PBCKYkJA==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/7.0.20": "sha512-abPlEkse/tu8w/F9YPG7fzIP+NbtfhfBrkTjCgnRUnL+HXRkn7ysrUQJ63zWlhVYWilzwTAmUlnjqBsZ+Psnzg==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/8.0.22": "sha512-Vq8Qgi9h+neFbf/e6+iFLGgUrw2RJ+sM+9RyF9iu3QYXKtWHsrH+c/Cl8NLnK1ZeNCdYVEwPzDbZEUUV5y9Log==",
+      "sha512/v1:microsoft.netcore.app.host.linux-x64/9.0.10": "sha512-tP1SxfaqZsUuLG4u4k1EOM1W8kCGZD8csKvlMe+nxGvXcE36Ba3nfJcRKdkZwaxxvIFTNCw9d8RBNC+m88IKoA==",
+      "sha512/v1:microsoft.netcore.app.host.osx-arm64/10.0.0": "sha512-YmmSCR5t2MB0IJ558DLHg4pA9mhm0GVbO/eWBo0Gp32qwG32e7BiMHaPz6LxMkVNjS6kIxO0YpvRtnEpMnHBHw==",
+      "sha512/v1:microsoft.netcore.app.host.osx-arm64/6.0.36": "sha512-TRU5D6v6pHYNgtnGe9nH7XQnhKE/FdBcxvhWUkS8rcm7ZEYP2RYiOBXQvamgKqH3Tx04+i+2y/HurX0IlMaF0Q==",
+      "sha512/v1:microsoft.netcore.app.host.osx-arm64/7.0.20": "sha512-zskULQ4seV5+Aqj/hG1VQ5RKqGcjZi7T1ceCUHbfAJOxcVQOOcSzxGxy7+Ys2wQnhQsIjWYNIji58c5tnv/6vA==",
+      "sha512/v1:microsoft.netcore.app.host.osx-arm64/8.0.22": "sha512-fvgxwaerisMceU2TM+BX7Fo+dc5Yz/WsQ9TsTakSuanaYFU8l118BNr0l+e7InYK6IqSvYgYrhwMX8sc1Q92sQ==",
+      "sha512/v1:microsoft.netcore.app.host.osx-arm64/9.0.10": "sha512-srvSV4GOoME1JBtmxgenTv8gOyBGJohVrjvCfp3rAy8VZFFe30nt2fdCAcswisxWrqMYMxe1YtbhRo+Wc6Xydg==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/10.0.0": "sha512-OYxudIkO3yIJqwn0y2h85UI4WgNyB9kLx9CAvTDweN5o91iUs1Dq9ZNPCBKfQsp7xKKN/5uGgJyn+PPMGFq/lg==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/3.0.3": "sha512-eIA7DY8jtGGCw+89OfgbRy05orLvoI4YKNkX3fGioKJRnzjLvg1QcbcfqVTHeXxo1hTP8qJBrNPJi54Tl3V0kw==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/3.1.32": "sha512-vV19A5M60cxvdRM3ZabhPjI6lz2svjXtbyD3n0lRz0FzxvztP4Vvf0nH1FXzwDVm/ydNL7UN3tlj62XjdNfKjQ==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/5.0.17": "sha512-cW3IvuCZC4ULbzsA4A3FznaUTFNXOJNCUDfFn9eN/t6tjJZe70tI4WAc51GApa3wC/B7Sy/S7yRsH+m5fDnjzA==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/6.0.36": "sha512-XylVsSjl1387Mz1g23ZUtPWGz/u1YBX2fd2Fldv2B6WteiIIdoLzHOmP+JeBR67WtVSUcEMrTT4NWj7xOr02Ww==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/7.0.20": "sha512-aQuov94b4ppO3l5CVG0z+VDCFVNHeklnwLS7XT/AbvSyBJ6+9BFqoSWg2uZz0MGjRl0tSA9eK9A6bkoVkPi1bQ==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/8.0.22": "sha512-jV0BqDlZMdnbyefPVy5/KGkHLY1WJSmm6T9PzjVHD/cilAoE/ytakxGsGYxeWgxMeThbC9iZGxFTmvoyOxBjlQ==",
+      "sha512/v1:microsoft.netcore.app.host.osx-x64/9.0.10": "sha512-UHzJKuK6hMq8YkwUFWv9VGQQJKxjlxmy5otAkPUzU7XAPljORlcawf2jX3ax5pfYBR9/npx47UyBGysL0lTw0g==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/10.0.0": "sha512-8BzG1X4h7fsvb0G+1fzeV56jgbI6OG8rf5iNqGFytCPbipYyQGVd+kJ26MwmhrW71wfdcSMw9W6vQVnHXGXwPQ==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/3.0.3": "sha512-h4tRZdiosNe48JJU91uw7WBga3AkT6dOvJSBgqnAaYIXZ1Hbc/z2NZ79D3JsKyXIdcQaqW1k0eI2ticzeqtjMA==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/3.1.32": "sha512-DswXqix50wAEPlovKVJ1VbPx+tYwXtwdh6zkpzGkq+Qn27Axs2iNUXdKffBjZsDBjeGavb7AEWYMrBz98a/5uA==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/5.0.17": "sha512-ibTt4do4+2H3pShc5cvk/u3SG5zeiXMwi3HvTRNMKfnjd+UIjf4w364tXNoEADHrWokdUOX37k5icLvqCIqqNA==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/6.0.36": "sha512-isiVFlAPxOJDR3pbWTrdfoy7ZbLTmg4YHgg1Vzzo0S3M35mSUU4Ere286J0lrA5s/jAe6JhBSmuvCUELIfvegw==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/7.0.20": "sha512-15hmpDKa0ap3bWF4rvM01Dy+Zn09h2h2MgeOj609P5iNZlsh7Eu8J7mQDdband/jPFZXWCV9CM4GYGPFEtKTIg==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/8.0.22": "sha512-9C0VmxdJ9EJz158E7aQl8zafkkNzP19ykFRueFl6ePMwgABuF/FTMqWAllEn8R+bTC/pEAErV6gE7+TdCxj7fA==",
+      "sha512/v1:microsoft.netcore.app.host.win-arm64/9.0.10": "sha512-BiM7R6HEkg/0LopnCfkZ4gftoTJKy/CVbimDiAaOi65QQny10piKhYVBxuYIYgIeXgrMM0/yG0uJ+Oga4wFlWw==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/10.0.0": "sha512-stRyFS09mf1ozhRbS9bLTP9/8gmnWw0haRBzfqrkdqdghbu2uArih2SPuJEN5d3gTEsszbHToGk7sCjKw0zRhA==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/3.0.3": "sha512-5U3jATWwbKMwTseDUE9zqDgbTwVkARyuEd6kk9eJ2RQWCQUhc4xweDWaOQ+gjO1RfEiSFhN0ZI4LSvZJWX2cow==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/3.1.32": "sha512-p9nogZAnicSfXmfpDCBlNJbszywmLhbV6/IbcK4qB4gb+9AF46OOnSVzMc2BVZmPsLfkQtSFVlG/chdttCqD9A==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/5.0.17": "sha512-GjnT+8oke0YvrrbD2VlIcBmJ8HyqB0/zOpnNJ+f0dc0RzAQ/lSxCC7avT0Ly86as+zK5vU9TatXP++5VqspCZQ==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/6.0.36": "sha512-Qpsf4A+J0o0VZk/CQ7zvIvUIv6x+g3l2SVko2K33GcMaBj44CTT9giuHIRkTkcc2mQ5t9cFZLMeWiUuBRxoPBg==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/7.0.20": "sha512-j7IIiyW2m2BNTt0MgcmhX3f4rl3F98mnStnY+13nlMzr+YC7ewI9khfIXv+bzUA3R2lyz7KghSZx9SaQGPuRbQ==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/8.0.22": "sha512-9cccvdEsP+vKE3q6o+HaE5BzW+VPF8lKfqWltpZms4KnRYKHkIiRgzoYsy48JW76IYJ2Uy/+tI2CeJ0q6IGYaQ==",
+      "sha512/v1:microsoft.netcore.app.host.win-x64/9.0.10": "sha512-Vm2zCt45BN6M2kRj7XYiq7ZjGisRMo53+4uhp0hAepJIgg/r5layecEfu1H2USKT9BS36cID6fy1CDqtPoL9JA==",
+      "sha512/v1:microsoft.netcore.app.ref/10.0.0": "sha512-DM2V40+lgsHLg7cUd7TWxRhdSwb5HgpHzImq4npVg3hAyh6xwKAZ9j/y+3nWG0qSLHc3t5FVLeR4bJO0PN3tsA==",
+      "sha512/v1:microsoft.netcore.app.ref/10.0.15": "sha512-fS+R/OlE7AEqsnQ5FzHYUAR5dw4l3jF4eXpmk8dCCas0BFRd4LNlpzZ4BYcLoOOY3IM7JuEoF/1gwdgr8rfF8Q==",
+      "sha512/v1:microsoft.netcore.app.ref/11.0.0": "sha512-ayOUxbNOZF/+5LIvk+x4a1MVWzezfT21L51sUNjrSPXI9hXyy1RhHGvnzzsFCaY2fcT++B7sXjY2mRtf/GFz9A==",
+      "sha512/v1:microsoft.netcore.app.ref/3.0.1": "sha512-JPbWGLnLSKJoP+E4dqQd93QIQ4GqXXv/+iltuzd1hFXHEqf1Ie5oOK/x/Z/oJn6PeFTSvOghef32T4cBUi9C1A==",
+      "sha512/v1:microsoft.netcore.app.ref/3.1.0": "sha512-cTXlQgzxZx5XsAIVw8tcdYhvPpcScA3vG3AQ/ScleqMn32SMBCIQqetoE0X0EqPSjW3S+hw/pRIUli0msjiJ9A==",
+      "sha512/v1:microsoft.netcore.app.ref/5.0.0": "sha512-bBp1LYzTBY58dMaCABHnp44CYBcBvW7RrfSsXENaS7iRq/yx39g+jhWdgUBZcJQBoF6AZeGbHhKV+JAoT3LHDw==",
+      "sha512/v1:microsoft.netcore.app.ref/6.0.36": "sha512-qAcjjw2vDNJrTIw7R4UWLQuvslJbUpXxTrd1ckfDpWPqE0cEehOd9CvwizbD7HADjewzVv+LKvB5aOWYnpNmKA==",
+      "sha512/v1:microsoft.netcore.app.ref/7.0.20": "sha512-dk6z/ZqMpZ4lxVisgnPX1H+MwiUTRQHhwq3e9VMSIRL5loVdqHlZ9fRFfAejEz3U8EbvGV43Vp3OwF5R7mlTTw==",
+      "sha512/v1:microsoft.netcore.app.ref/8.0.22": "sha512-U8PXXYlTvuoQckHUdgOhxqVnVZBJxFr8WXhpRn6AIQQw1qN+6pVFPTnUSNbhfvi7TBBsWFA/Meaf4nP9576rXg==",
+      "sha512/v1:microsoft.netcore.app.ref/8.0.34": "sha512-QLps42KPNzKF1BPqXDJmCsUlImQbvXOs4J9ZaKJPAOGaH3Js0MCalnq213Hu93+meiiIu1GnajfDJb9EYOkBZg==",
+      "sha512/v1:microsoft.netcore.app.ref/9.0.10": "sha512-rmARXaPmhSO0WJetsDhQRJV+ksMqI8ogN/eZaxaRaPs8zucL+2CD3ePo01BlnhWjj6AuNunNZhCucxYXRQ8JmQ==",
+      "sha512/v1:microsoft.netcore.app.ref/9.0.23": "sha512-+Ry23+CwUQr6X/qIST4CXk5gqyvHInI/MSX1oqWAF0cwHcxiZN8uJqBYwgD3JytVDw4ToAqkV4G3FwXTe55YwA==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/10.0.0": "sha512-yo//xWJuO0JpmZO0RaT5QIa6nvqB1MM0MieAtXuDXM4SZd4YJ8Dybz185Yo1NUexobapeIrKNLX002ceh7KBEw==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/3.0.3": "sha512-20QbquU9rhPmfN4BOzNRup9mxOFvRqUiSKhWy2HX3tWQzbdftkR3A/vuXdNVGclIBeyXfKO+S3W3YP9Fz3pN2g==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/3.1.32": "sha512-30BMqutTq3QcWEyz4xicVoFFBDzjjYVFGOArgXxWvjT6sYBPO+vJJXfWWPdawkYWLVu+auPB0mmH9+QwpeL0uA==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/5.0.17": "sha512-8EXts9kMDVCteF1p5bIokt/VSOG1f47xpqyARkXXQ1zmbSL6VpJxoVu5/TR4qcYOAUBvH+FfrjdThJJ0or4FAw==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/6.0.36": "sha512-B3ZtzUpX1lR7XjfLrMh+rsZr5lRlVx4r2jK0eJQCyqt/V0Imw2ebQjieoQJra5sb5VQZZcS9LxNGhC5RZOrIbQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/7.0.20": "sha512-gxR7jFMvYM0IDe77zAE9OnCveUM5eW2poCOayo88FD82f//4/BK6sHY/gked0cu5cUMhygTmXEwr3klKrRnxgA==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/8.0.22": "sha512-3C0aZfdT/RJp9H/HdyGrS84GOGoE/fcJG48vw8gjMxozTaGxDo1voL9sV5+OO+RSjo4gWvPftzEwkL3i2oLdZA==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-arm64/9.0.10": "sha512-KLWNY8+mfMvWobEE38u3i75nV3I/1DLPkmcO5nEC4wamjeJ3IcR2pNS99h4QLl4oG0U73LRWi88wPcMEliZbhA==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/10.0.0": "sha512-FmU8A9e/gY+LGGqVgr6fbk3swgzO5xTMVCUpcbYid/CUw80T+KbYWFeaSIn3zuTGIdjP9zOvJsUYiuBdgN4GbQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/3.0.3": "sha512-hQFrym9SCn9M2kwnJ5GV91CbTsfZhLSmcb0HDX901DIc4zbCF1fB/VAeHhfTd/4/ADgbMNE/n/cG9she4bGHIQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/3.1.32": "sha512-5XvNdjhqnp3Hx7rmaXDW1GdVI5V3f3VXOQlnNAZ4nDZlQjNIEVRmxfbAwlE/XmnThwsldKa16kUSkd4yNgJEQw==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/5.0.17": "sha512-us+amSBsQ885nIi2ApDzrDeBJKvvDCKSsGuF3wA7hxA9oFqpxpfijXpWARxTb3gzSOqjG6v/GjvOesWtTZTRWQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/6.0.36": "sha512-8SzE6VIFgq87LipNuj1chTzR93v1Wu5Xun7Om1tvKCIUk98ZjXhIaqtWr6r7mwm/KFiBthCDsgq26n0ffM7wrw==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/7.0.20": "sha512-4Ok+e3bc2OJ2YisrmLCMFXKZ/WD5Gyxchryl5clC4s2w2ci/kiDnKI83WL1ibNvEk5wIDRsrCQ5KXA7vYn8wyw==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/8.0.22": "sha512-NikpKByyXlx7AKX29MbjCkJJNKvDPpcfzJK/2zzMoc6DNqLWtChXppPwPGgB1RKKFJinYutk/BXzVv7M1kt+rQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-arm64/9.0.10": "sha512-2Y+hIitvGjHionOXNweRjikMHJP+QOhGWDnIxGP6wb1sapbPZa5UDW+MkZsysZ8aHswDzKmYgKIbzeIA5bnMHg==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/10.0.0": "sha512-eTF3DTUCRfvUseH012DsX2B78VEn9Yq1q2t3X0RVYzP0ueuvkjJzSBelHc0VDtYEoyNMIkK7pwAb+d9FSAtgHg==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/3.0.3": "sha512-DtrV3ONhk1E5hL17DM95SVJKV99BrlxjHlRAiEm1PY00NfX9dcowR5DOLc4FLmVKU629o5/xWa5rHITcLIrbwg==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/3.1.32": "sha512-jgeoftcDq2ks5Tb/2hI70KJzPYklL9cTmPISSq6MriPVOFhtZsbJwxuOrt86JanfolTujXe98kXbZXvUtpPmnw==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/5.0.17": "sha512-YlhkW0/2+ZiagSg1ZglBCrtTVUwtJJZZ+TDjgoKwdVcxahPYgpXsUDWtKfHVFxCAGccTZc92HecvAbFmfspbVQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/6.0.36": "sha512-dYTLwgPcI9x7oexhWy+b/vsLfq4sBTgGKKdtWOYgAZFCXkKLOeWCtLySNSMmITrs7MtGgRyEwDpc5XIENc7U3A==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/7.0.20": "sha512-J/bFX9ai9i8S0ux0ZdnBhN+s+IFLosIBgnFvTBHuNfblPQ6R1YFsfYww5LQFI+plL8A2NcIdnBxLACrN22jwNQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/8.0.22": "sha512-NW+7PO32O9bf1bgf+cSPMxVjn6p/PT2qrunYGRRkeEgXY5ISYdYhgAGI9JYhionr2ZqJuubbJzJXboNmqkWo+w==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-musl-x64/9.0.10": "sha512-MSaeWizOepQBNsHNgwkOH+jDAjLhuEVDxpqJSXaHsbcoYRwb2QGZWrIhhWPCPJtDxfMGaF9/tCeb2eJO/rYpkA==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/10.0.0": "sha512-WJMtkEZM2JbiS7VZc/R2+3qUVxiCR+G3JepQwczM0qWBrsRpeVoXGJu/ZpDbUwr7AqzwJm6iD+aCbYpxK8Jlng==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/3.0.3": "sha512-SsEFpDY7x0sPe1ULwddZ7n5p4dfcOdx5wXPvGJQeYvjRs7J4dbqNfGTNPja+x0Zzl7mq0/oTobd6DSVIQpEdAw==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/3.1.32": "sha512-Sh3sRKcCjQwi7X9FPbbwz8tFygVewWLUiFO2/VnCOH40ZX9bix5nbESQxK0i8uy7OTuBDxNTGqcUvJxO+baw6A==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/5.0.17": "sha512-aZTIXNmm4nKrZP9iQrBAsuGFICZQdrZGbFq4p6StQ5eAfoWJK0maX/MWsXaWZGc/bc8o6h+v+elDxc29xuyo+g==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/6.0.36": "sha512-QOBu74LANKrjgQI6NMSSHZkungzGW+79tlOSv04HuGkphqCf330pMeCFvQn7U/i+egShqpFVZiFZDuzoTnCNjg==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/7.0.20": "sha512-swLcwMoZuUvAWukwmEbjr+YXYtRyeDR/hiYALZ5SVFjtyfS/FSE3IY/xbVtkEyfMFPEcRdErlDVYcJEEq0kPaQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/8.0.22": "sha512-1YKWlSML3kw9KdblS4GUhwbOPb7ACKFTzIZjZEf62bDsOTVfs3b/7vNyFxPYH413T7Sei4xBufYtDW65C/jeEg==",
+      "sha512/v1:microsoft.netcore.app.runtime.linux-x64/9.0.10": "sha512-ZFTGqSsaB+MlUtcS+nH2dsUh3gq8aD0lkzDTkwqWPGPRUjmBQ87K+UTDZGLDzUGKXhBrrsQhTIXIMPtL0JJOZQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.mono.browser-wasm/10.0.0": "sha512-JDk3z0EK5fRbGG361SZ7H0h5Fo7XQA1qoGtZdvKF1ExUsWVyjKRyp4I0NJYO521bBS5vrD1d8I/v63p5imSZZQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-arm64/10.0.0": "sha512-Q2eKWNI659wTKYT/WntFSeA6DtTQLoFFOtn4EfVEug5oDxnJKwXfylptcw2cXF1UHmbnr3fjn41fmHF+lJ32Rw==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-arm64/9.0.10": "sha512-kclUIokHr8WhfV0EyvhGHVp3c92M/uKTWK/Sr059tmw7G1e4IWD5pMv0SOfaLaBTzCwq5hG9gMiQNxk44F9iZQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-musl-arm64/10.0.0": "sha512-WwVSD1gSgf73RE6tHGuoD5kDMqmYd5mIu6B3Ay2jO8MgejtfRO1qNoa6EHcq0ouVS3EIDRO/oi4lWtgzHqLHdg==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-musl-arm64/9.0.10": "sha512-GFTPmNY1GQSAmd84N9KBiTVluo0amDQ3q6L4Wai54anYI21fsoM6vWAR12c3YPYAjppy26GPHR1KAtGGSApTPQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-musl-x64/10.0.0": "sha512-4ar4h4IHFuZXo4uDArhDRWG10/M4rNLLkilexfEDVHiDxsWKdQKn3brLAU5QDbk6zAr2u7xwWyQ8toZLA3jQ9w==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-musl-x64/9.0.10": "sha512-VY6Gzbckp00tKmYC3QJu4tkP8SGR3AEvGrakvjbjiKcbTXTGpEwt9pdTB+wE/8r3tya2I0AF6syl5q7RA/NxFw==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-x64/10.0.0": "sha512-DJwKMfGknpBwSQ/FiKbN3W4n0XIF/XFtwH6hxoD/2fRjqc6GZbOnoB/qfK5VOpgnIIMpZuCb599ftPtiO8aLog==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.linux-x64/9.0.10": "sha512-+3a1wHqYp4bQz30xSH+kh6Z7ZIXte5Jo+q7pvX7q5Iq17sif8uHk+EDvaoCtAZCSt7ymIUP9nH6+IrwM+ofVfA==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.osx-arm64/10.0.0": "sha512-MNtC4Vnbgwmb8KFfsdp+Xu4yQghA/cOjXYRBx0Imk+2xPgBkWExCFwbtyX3g/t4dYf8VR/uXGJc6/FFTMhcgvQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.osx-arm64/9.0.10": "sha512-UbGxqB8MfO8DgF7Rl+XfvuYMmLYqdraXDOOiill8bSIgtcnGJW5oI42tbCUqLDFqmoeRgbf9nXEQzIfDDjMyAA==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.osx-x64/10.0.0": "sha512-JCrbiueBGasaUfvwTiKKj/4pzWzdp30vIzOYcUmbfCX8jtR40Ey8aHtt3P+LFKKeZJAOpOOv22gk0B48P7Ah7A==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.osx-x64/9.0.10": "sha512-pPQ++jLs1eRoP0r2M0nnswoIxGwrHaIsoCRW7JoVQXwqeJChTGYU1Xop59nbpI7ZrD+SsGL9is9IFa/9SdHxQw==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.0": "sha512-pBU/rw1TcVxKoLctkrHcWpGHVi61ZMJwaFXTWRO5Wayp3EVu6buWTXew8PmgFnVwqw9GvCBiqTvCeabTh2kVgA==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.win-arm64/9.0.10": "sha512-Wmsy6WXHEX+DPveSr9dWg0/ZrOcpp+K6H4UrAYEPrmUfb1GiNRjFyloNpm+nwp+1ePQ3DYSEDozTJ+ifd2BcLw==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.0": "sha512-W0TkFiCX18X42x/7yLigJz4dFJypJshxdjAkSdOBC7UIN10EIqecXuid8/xXF/GHfn5T01o5W7OXlDm5RTXodA==",
+      "sha512/v1:microsoft.netcore.app.runtime.nativeaot.win-x64/9.0.10": "sha512-t34TF25fImxrkJtxyUiqn5BEpbm+7yifRReKb+N8SPW9xlmzsrOzfwXqQRLO70CyZJrzglARccOySSenMMEwYg==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-arm64/10.0.0": "sha512-axo6Yu6u/tHfPe/Gtv4eo3/L9ROYcmAaxWm8w6Y3ak3JhgkuHZYexCyXKdnrKiMXb7LDS2x1967gm6gmkg45/A==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-arm64/6.0.36": "sha512-zPyKnjYA4/HHBEKgPPl+AvPBi61273ub52yfTNE1Pb4WkI0Xlc7Vg8aPtoux3kO+jS5IVs2MM3uCjOVLJKwD2g==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-arm64/7.0.20": "sha512-+fCP5RM7V7wOodSFtnIzEsrnJUAwnVsySDZ3rR8QTn71r9L8e04rlDicaFiphr5j537pMbGvLttPBt8NbIdCgw==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-arm64/8.0.22": "sha512-ww1g5bamBhGlfrC8YZRr2oKCE1lTvqF4rDN18IY8ZikoFyVRBEdeR88U50wp51rOrI+K1vTHRJqhHlBoJbY3+g==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-arm64/9.0.10": "sha512-h8NNNJt9ZdJziuRKYA/+HkOhjAABktWpUPbFB/80Xg4gGWvQhdnAgBaQgMaJ1wB7p4l2Ar3EnkRhrx/P7Q+ASg==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/10.0.0": "sha512-z+Bsoq0132LKbcpA8dHIOwu5OHerJHShJGHd/UdIXfJZaohwFSId73kZhRdGPl2m05R+u78EjUzsQXhyqkUjEg==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/3.0.3": "sha512-dfHXm0iFa0QsOrbuTjO3EOXDHUelL90ZJuKfV//W1wekoBMKRhSbJPFq2SI99BGvQZJj7ysv9RT6QtIEiWfGXg==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/3.1.32": "sha512-91V9PmRcFOJzY6lc3QzA2Vk7fLiTpaT/0a0DoYaaBOSXDX6sy0YjDa/PPYGDHUaYnxUUftqVmXz4Rd415ccAwg==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/5.0.17": "sha512-2sAAzMHaag8pSyGZxRG94a69UxRmWHaQ8p5qnrNgoFzTa1X0b+jsLqzNvrQgQba4fTtNc3lUoRdIfqaQJb6MmQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/6.0.36": "sha512-M6IcgiyppQQ5GUkSwCaOXGh7y9qOugLj+ePi4Ooi4qMqolXB56ciPZ7XJ2HxWsXg9OHmFcOYtu/7mDPGy2uodQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/7.0.20": "sha512-+wNTFv4sHMdAc6G9qlx0GaRNbBhwW/DmN4OMQVkEDgTVCiCWg+DiFON2mffojexy7trJUl6Y3MoxYMJV9/1TUw==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/8.0.22": "sha512-+HfuYLBKq0MKHbVUF2A76/MWzAs0fG/Sg92on5sW0KEEHhRiPZyeb+sK/Xu/WxLmacqLfgdcNPAfezafiaP7pQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.osx-x64/9.0.10": "sha512-hWAGbrhPv0wl0cxtOgkRMQsmvxYd0W/K80ImV1nteJKSg9qZf+jaFvXOadTA4bp67pEt8k6Jf88CQObhFw8LHw==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/10.0.0": "sha512-I1LC2hpV2Z+At2MMFdzMd91L96UFMOH10++IQqZqDASBsIYdgPHPSigamndBSzZzHmT+xyXLls3D/7ZD0rsTlQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/3.0.3": "sha512-W9wQFjLpXfqXbV17s0FnAlPCUadTo58sA/yrQIc+vmUkFZ8m20D+XkBAUG9u6mut+oJta8K269Tc628P0E/uSA==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/3.1.32": "sha512-k1EL5k/HYiUoQoTygRfUVAKwtmtpDKo4GC00OxvElEIMG5FmpYtnT075jBFqB0b5J3y4CB0kfQf1gZaiV9DwlA==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/5.0.17": "sha512-B2v3X59Gh8WD8079ZQJ68ipPA4qxjYHF++h0KqHhFMRIhVWwAMQfgkdPCSsnNyoNWZmXvVex/NQ3YWCV5LYFOA==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/6.0.36": "sha512-9duYa7xbMuNJG3vsFO+TNLA8Fcvs7OPonbvH812od/ujnfbeoKPsPVPxOcgJhdUbTiRS9AMTLh3R8v491smQ0A==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/7.0.20": "sha512-qpAjc0CKz+vt3d0eoeZsjmcnb6S6IQmGnXXjv/sfqYqkYErDlBFq448CYOcLUYWdEotInD2Qc6V7wnhs9hVgoQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/8.0.22": "sha512-/d3yITHpxm7cYy0WCg96Ounh5jAU12OnAgBGdIPxZvf3P3v73O68QakDTzQDLgBIFCNz/zHz3aQ8Dna1aJZyGQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-arm64/9.0.10": "sha512-esRCulo1jzqjLsJIlyv6G5Vm2N1/4c73uHxXBwypsGQQv1mWiH662dhEWQYxFMzPvj16xbZFKFnzWH7GXg9nsQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/10.0.0": "sha512-UcUlPpehQPt77/Zs/JwyENXtjnOU7YdwM7Kcft12Iai5pofK4DMC4kQLBjKQiCG8Q4RElUnEW+DQHmEGR0fz/Q==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/3.0.3": "sha512-Pwv8RB2F8LCVFpTL2kdCcNvru4EZsG1vSFljPClbpTJR3tF9mp0DAyxBbyfy6Tg2PwV4XMKysqy2tTd4zCqpBA==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/3.1.32": "sha512-cVOGmQYfQoQbls4z3fT1otCY08PvQwSJj3Ur+zwcJwd6Ejq0aRIkiiZZUQNxB/P6W+pfRTA5xi01u5lZzMvcKw==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/5.0.17": "sha512-Q+VlqOuhbAg5vU2RsWhKnPTP/QaeHzLhes32Y0aPadzKCgxYAxt2Bng7QTdNXqzraENevQQCFR83/oOutMp4/w==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/6.0.36": "sha512-SjnCMVnWxee70G6D0Pkd4ku/hkPgs6z/nK7ivfLSk12fIWb7aMtM3umXjWjDs8f0aBH8MIw+JTDObDpAKsbCKA==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/7.0.20": "sha512-eiJuU57LsGAsxxkbDS4iDsSWKIJH08FcJtEIiSfPtUVN4aExj1IoLp+MWFa60QA4+hkNpqs49R+g92ye8oGoxQ==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/8.0.22": "sha512-DY1llnrMNLD3SS8jICF0o4vu/irRvaW8BpTj33Es1DygrQD5xkV1yXn6OceJLGaIdSn0RSoXJtlH4/iXBKi4gg==",
+      "sha512/v1:microsoft.netcore.app.runtime.win-x64/9.0.10": "sha512-r6SDNsf07SZ9zBkmZ4nvc/Ad9hN3P12nuo62CKW6AK8gyEyLPfbzcNBob+4QWRBEMCF0ZqOqVQyEKsUiw6Ll7A==",
+      "sha512/v1:microsoft.netcore.app/1.0.16": "sha512-BKKb2pT1E0j3PpRXOahEKoLYGCPecVWkvogMEQT+sHM1eZIdGTiDo10ZGeG7sZk3TJHt3VRvLOBk8QyrtzpyYw==",
+      "sha512/v1:microsoft.netcore.app/1.1.13": "sha512-KkiJ9r8OprE+HzBNRBGGpvtBl2HwzoxCnu8NZaHV9h7XjCtGSdVKIna6LOFPqp98gqZ7HJ3AUE4zWCv5F7zyBQ==",
+      "sha512/v1:microsoft.netcore.app/2.0.9": "sha512-RA35OXXK2enpLyFQrBW6N5WxPQLGJ8cx4SVNPa0PRLEmPcIu1OmdiPzOlqaB++7ejGWY5O3o3CKkOgEgsHzDqA==",
+      "sha512/v1:microsoft.netcore.app/2.1.30": "sha512-rjXfBeXZZOixeTIXi8F+HkfXSf+iauTQg0wO+CZbzqDOm5XPesc2GypYQ0otFOBbfbFP4awZrZwNa60LaYVvYQ==",
+      "sha512/v1:microsoft.netcore.app/2.2.8": "sha512-WZ0ojrXi2DZ66MWxds4jU7ZWUyMgKOQB7gyQ70ovrvbrhzu50XNUjnlfTT7ZpWoxKDGAfneDoJjTHoJk+Oa1RA==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net20/1.0.3": "sha512-M1vB2xSMJY0FdXNSUH4kjj04aTqWIOPUKeUUfaCoVA5JVw30XGO9ID7mUuBo+inSXLgmLvoMkSb3d98YEQwfyA==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net35/1.0.3": "sha512-l0U4pfjnh80q9nnMSy6h9OaaLt9289Qo2lOzYaoNXwz4BBUgx1FeQA/Bbz3hc1+CUvDpziG77O8i1DZ6bXIK+A==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net40/1.0.3": "sha512-vUXmwPxi7lY1DEmxnrnve/a4JgN/Z1XE6Raozcmlqrf2OZxs9smXBb3Q9y2dZ2lCPtVMyZBRM4jQPBXz04InpQ==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net45/1.0.3": "sha512-zPJ5Pqc6+cBg4ir33AWryA8CUxJJj68Cs1Cfo8plZt1HH3Q0B/EqVon6LRXw9b8dfQyLYMqTJJk2maXgLhGJIw==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net451/1.0.3": "sha512-fS2Qwxx3JboJ2aUCknMGdM13SaYLsgurXehv+Lp5lnbl/lKwtH55S/uI3K7KRBH5CqGxLqBfWWJvAz/elS9ACA==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net452/1.0.3": "sha512-Els1ywsbLD/XpEgQWV0yMpAOHk0Lecz4jWmOeLwzGSFJ3KFXB+57wKjX4rEJxqJf97CIFnUmcO+pvIz8LfTXvw==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net46/1.0.3": "sha512-2DUXmacjqNTXn5FE95qWE6bL22ae0m/0rL/SgK3aWsW6qClDzXVmo0kOLycCh6JV6i3dQU/KMuT2wtrT8EfZiA==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net461/1.0.3": "sha512-txfcwV2rUr4Dxr0r2jU637Dsx4W9Wo1PxHI5oTJPRsSsGHWV2QLS75DGm7vJ2e7sl9BMZZn174/ro3SDO/oBxg==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net462/1.0.3": "sha512-HMn0QQmPYcJsVuKet9WA8IQbBweZvc7US88N39itSRqcn/1XOT/Kao1QiiykxU+vx8k7/zim11cVmKtunju4MA==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net47/1.0.3": "sha512-x2ENtw+CyAOV9EO1V5okeMkPkR8LGWW8F6xG+ndxwEq3GMlNmDo0CDBZtI690PP/0jMHTwlPwyQTvYBhUpGiZA==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net471/1.0.3": "sha512-Vxmc1FxJLU4hA0b2mcELn4O5S6P3AfxtlFHjg1Gw6oMaBPL8gMRt9XT+IODkzDWeJ9bX/yYN4EPiJMz9Zh/2hQ==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net472/1.0.3": "sha512-PvZKpFbtsxtJBi6hJyzt/iaK71qGdu9mNVpJT43+i1Wp23ym57YVuQI+BEnO/99K2pxPMEgYtz62n7yZFEgi2A==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net48/1.0.3": "sha512-XWKgyeNadNcTQaIVvQB8BrdCNrEar6fo/de1OdQRZ9HFy0jcBSaM8IV5q64ZampsSnC8AlTsACaGZUuoFw41RA==",
+      "sha512/v1:microsoft.netframework.referenceassemblies.net481/1.0.3": "sha512-7q2vMYIMeNF2TU1/z8ZStlyALlfQjPRa3eCLwTT+6ErueWvXZsKF6MkjPXU0vglvjCP/5iXxhTMPzvuWRKJ1Ew==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/10.0.0": "sha512-TOMTKG22GQ4w3UrWhh/l0Jpo3e6wTXnK+yerdIv5jptqJLIcEBpFcYjWxYTGMTUWuM76JfCbHd2FHKOQHlpzeQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/10.0.15": "sha512-McxOtZpqq/g2DqUdrdyaMP0+cDP0tmKAJu4UvGMK2fsP/Vt+TiSilmJS9Zux1nsddbbsDt9wGYH+ey8+L8A8lQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/11.0.0": "sha512-Ul0gdK0VZJNJ9dhQXANNruObjjHJRYPY0ka/6wIL6emcTWVFaJaStUPWk1jqSCOL5ASD+nDptr0JpzijQwh6dg==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/3.0.1": "sha512-FxSkb/mSrkZO2es3PFkreB8bmJdTN8BsMNC8EQLsGr0PgUD9B7utQl0h0ANMSvgbSatIfec/cDFTK5rSIl4urA==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/3.1.0": "sha512-JA8oDYlaS3rPvcczLrHLWbx/7Rdr18rRwlIyTflPIuh4yr0lnQg65ve9SPkIiYSLH5v+g6ryVm6EPyXB0K4KGA==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/5.0.0": "sha512-+rXLbXw6DUZiUirFq17LILBQ8tMQoVNharLf5fg78LdBf7f/DDxiTV0o35sBRe85HAEewaVZkqlb6PfjlvmeZQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/6.0.36": "sha512-0JRZrVwwDsYQbue5o0tO10sfzjO7UGAjFPTRcKT/QzyPDljnGeiATrADhPoeNCi6tsmEpafmlEIkJiH+SbKMyQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/7.0.20": "sha512-eCdVf6ia9vPelz62o84/e7D/fIFeBjQ/iEOU9aa/1PYcR0yKuW8J/+6oJ996MrZfnrdS8ml/2cWEwAeJeosydw==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/8.0.22": "sha512-LxpZ1avksRRVDqOr9bqf+Vvwc36a3gsz3c4V4ysqiwPH/+UgNmoASI+7NxDOh9XlvMi1BBF/oeSmPA4K63fwPA==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/8.0.34": "sha512-UISCbhNgSKCm49ALTxG2P7XmQAB5z+wZGbuvBU9Dm8xrjS1Zv1c6jHBUrRchDPC/UJXXt1GKTbH1C7vJQu52BA==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/9.0.10": "sha512-AfOxTdXU8ktmkmigbI2++6FZMHScUSwdAJU1QrbFDMbbGL9ZzN28iTJLhaTp0VaIcfdGPU0HkKuAXamOTR+b3g==",
+      "sha512/v1:microsoft.windowsdesktop.app.ref/9.0.23": "sha512-3MA++Ki9BpkmOYcXBT40pQp5USC3scpML2eEanLHG3ETyGrd42hQVH4NatqXJWr+Fz7dezP8BCzXdhm0KmcmNg==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-arm64/10.0.0": "sha512-uwpacIP6/X+DwLr7pQp/iB8mDJxN8Xct4a2ogGDnpBqr4zi5xoim8OP/n9MsAonmxnVhXJVK0Q82pnttbdnP6Q==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-arm64/5.0.17": "sha512-Hy8bUW21EO5zU29PRsC+jubq/pP6N5jBL/u8RNE6odAoW/DDU8zZoKQ0ATVYhtT6wpiMt5IMeBsXdl2MpIKdhg==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-arm64/6.0.36": "sha512-+Gokybbp6YExCOIPClS5iK9ogzvNrvQHiRmh+q0IsETjIq9DwtG+E78MxxhYRKzKRK8uCFbvERpVttNfEbFm2Q==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-arm64/7.0.20": "sha512-9/XYKLU2xVEkWQBWp7HcpbjIDJ6dU1cPGA2EN6ZHBF7eUbinWDOYT+H+8nFcTKtvudtir7ouU72UiP6Do6lkKw==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-arm64/8.0.22": "sha512-E1S7B6Q14y1qqsKjVNMb0a+3OWweAFuVxDbZ1GffcHrFHB/uWVsH8rNGoSfs6GM5mNDCtZzMAzJgeD/TIWg/RQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-arm64/9.0.10": "sha512-JQHTOAkjB+lP3ZqDPVgVrXMysOrIl68frd7AMphqJu2WnfedklDecFs42nXGpTxoVrkTt+V/KVB/8k90MFJLVQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/10.0.0": "sha512-wiPzBVW3cvV4ZJ7jTWCV0Fy3Kj6v0s/xPMkVNIabpyadbZXd/+o4t7HOqPRSk1uHdXaQVuB6re8cd3owyaLAoA==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/3.0.3": "sha512-Fhfi6NC7KBCZr3WSHyKL0OPGZtRm6htz8b1ihoKCO3aClplgheItWeBgUE3X4xptExpCtBP+M10AhJpHTLCqag==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/3.1.32": "sha512-BRPF2SJS8ZkLUUIE/Ca9VRECab9zSufDXl7Ihrodq54n44Jt+4i5JnOVh5eq0Vf1qM/vMGbFgfJ6qt95r10vkQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/5.0.17": "sha512-JfoOdMU5IP3EMbBFhUW82eIaKWBqA/y2UWv3sT1hEFhdaTVpd8Vx+t4C6bx3mQPTQRzfrW3s136IZd2npvAM/g==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/6.0.36": "sha512-hHNGpJc4CFbExEdy22WRxvBLmXfTeDAPi2voKp17MbQWvC+qI77Icrf3ijDhlt1//1uPexFwEDli7PlA6vnCfQ==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/7.0.20": "sha512-Q0TcTdqzKzsZ3vdclO5OAEwBzLmdAwfupwIFNYY0amyS1oBwkMYJ/qLEZArMtzcVR0FxZw0jKdn0bW+ADvKIeA==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/8.0.22": "sha512-rZlxI5FLK0PBLPIkHsoYKK1YoOpV2kYwnTcrZKyy73bDio+WWuc8fFPEBss9yDjr/Hwpkfg7qB9Og/M5yev+4A==",
+      "sha512/v1:microsoft.windowsdesktop.app.runtime.win-x64/9.0.10": "sha512-7r1RrirIXa6S86HJ1iqC5dZZFC+ldTPzH063l+Y3JeLp6UMIxkaJ6eZsFIfN6eBoYARwYB9zDOjJoPc2WOzemg==",
+      "sha512/v1:netstandard.library.ref/2.1.0": "sha512-Jr0OqnqkaJJGEVq3w9oNQrIEteD/4QBNg3YOh1cvRjydzwop07+5aWjO/SfEYu6CwBn+dSBKXj8niEvTNy2brA==",
+      "sha512/v1:netstandard.library/1.6.1": "sha512-CXLcLbtJJeiW9ivOLlnU5IY5Mg7jitMBbc1IX71pNqDtCAc61e7yphLf8F38OQ85MP/5552HoGBw7rgSgnfL0A==",
+      "sha512/v1:netstandard.library/2.0.3": "sha512-548M6mnBSJWxsIlkQHfbzoYxpiYFXZZSL00p4GHYv8PkiqFBnnT68mW5mGEsA/ch9fDO9GkPgkFQpWiXZN7mAQ==",
+      "sha512/v1:runtime.linux-arm64.microsoft.dotnet.ilcompiler/10.0.0": "sha512-fKoXVn60Ct8JOazjDuwpzGZSGqVHBXboJeyCWJQj6w2B2x0p3mOJkR0/kOifxT+E2NMX2Zx12VELKK9hAAOt2w==",
+      "sha512/v1:runtime.linux-arm64.microsoft.dotnet.ilcompiler/9.0.10": "sha512-b2hh2Xyn2C2ygN/Tg6xKz2mjiwV8A+yzyOjC2TBwzf0r1txcy758P8i7/VgOWd7uyVNvg3Pbtiu1pcPCsa6kOQ==",
+      "sha512/v1:runtime.linux-x64.microsoft.dotnet.ilcompiler/10.0.0": "sha512-RfDDFGwkXvXes6pzq+Fl8RNweoSOwrQsjL++Zp1+DLY9uwAoKeDYjTai2Rin29MjmD5t854ZivDKP3X5HXYRRg==",
+      "sha512/v1:runtime.linux-x64.microsoft.dotnet.ilcompiler/9.0.10": "sha512-KdVekQRuXfBHyRfmqqMHa/oLOqCw+4d52s1lQsj8xJdtc5CHrHkAivYihb7qIAPmo0kRaKaeui8NoVN96gddvQ==",
+      "sha512/v1:runtime.osx-arm64.microsoft.dotnet.ilcompiler/10.0.0": "sha512-C2VAFhG7JYz5QEkZGkiPgoJTiERvR/bwVWfEdTyijHcUqeryjm0u89qx5Iz5AOR6U5wQNej+2Pp5BdlEd/MKPw==",
+      "sha512/v1:runtime.osx-arm64.microsoft.dotnet.ilcompiler/9.0.10": "sha512-eS3wDIwRM6bf/vu+wBY4si7NcxedC2NnhAJdnnJaGkSb+AoK++Fh9kp4JGYx05ZCMVY+TIY12L1+53sqgquYiQ==",
+      "sha512/v1:runtime.osx-x64.microsoft.dotnet.ilcompiler/10.0.0": "sha512-gbyYz6R9QJJZ5j6XtkG5asyKRcW6IvnXLwklvAvk4bkU0+kP7USIn+EtXyDqFKuiohPRzD+sHi04LmDqc+FRiA==",
+      "sha512/v1:runtime.osx-x64.microsoft.dotnet.ilcompiler/9.0.10": "sha512-486rN8RueFeThh4GviVkTCIozZaXxkyVLU/jPhDRn/4Sc02nHh+M7M8lM/wSfhwB3GF/nBnIoun/G8bG4KF6rA==",
+      "sha512/v1:runtime.win-arm64.microsoft.dotnet.ilcompiler/10.0.0": "sha512-PtkF0VBMXdPyavJUUaCp6OBEhc1SeCz7oaYTn8y+TqczP75cqDXIUk7X6DL20UorQ0VmXBAXLVHv9ey6LP8Mbg==",
+      "sha512/v1:runtime.win-arm64.microsoft.dotnet.ilcompiler/9.0.10": "sha512-1GfbzaQm+Oi5ZFjKcTVvckt/oRJW8j/2Ejt/RrjO4HYFU/6dejBlJ2ByGGuR44kb5pRR6h8b+x9l6XsS5qxIYw==",
+      "sha512/v1:runtime.win-x64.microsoft.dotnet.ilcompiler/10.0.0": "sha512-XHtJ+LmFsV0RRD1H8zpRp3+yzOstV/TaRwAg38b+8PvgXn+VEIVVHzlqWu/eB8AMPoVbC7b+OnOTTlBPf3R7+g==",
+      "sha512/v1:runtime.win-x64.microsoft.dotnet.ilcompiler/9.0.10": "sha512-gLjz+tUBox/YJyZJ4mmfbgvymG3Lp73JDQXzGA8pc4DSXDWBINeI/KUC14UUvZrI8Q14tiZZhkcYPdcqEkzY0g=="
+    },
+    "@@rules_dotnet+//dotnet:paket.bzl%paket": {
+      "sha512/v1:microsoft.netcore.platforms/6.0.5": "sha512-GTMT/dgCRBCRUj11ssZ8K1FJm6Md+C/tSJl8I7YjxOFwSvopaIneV32y1VlnBTI4wy1SwueI7ou2sVfHkWENrA==",
+      "sha512/v1:netstandard.library/2.0.3": "sha512-548M6mnBSJWxsIlkQHfbzoYxpiYFXZZSL00p4GHYv8PkiqFBnnT68mW5mGEsA/ch9fDO9GkPgkFQpWiXZN7mAQ==",
+      "sha512/v1:nunit/3.14.0": "sha512-XXEZJblHyeSp9T9rXXabxKcC79crz/a0/k/lGnJFRKUmbQIxf9tf5eMS+STOvjFUnl7rLFeBycLzXD5OMa40hA==",
+      "sha512/v1:nunitlite/3.14.0": "sha512-0TEZNUokBNFu03MYqaFdaWQrYNRwuLI5k1IR1ly/p3DUVLq48a+Ig5uVWjI6t1OKOkrS/cIKkl+FkQE+2nRboQ==",
+      "sha512/v1:paket/12.0.0-alpha003": "sha512-0b2LwvaCJinHCqOkAocVvM7SndDqH3zM4GZLnL10WblZSTigWygjUErQARQsSveLg6Iq/3dLiTo0CvnQetsG7w=="
+    }
+  }
 }

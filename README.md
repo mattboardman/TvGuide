@@ -2,7 +2,7 @@
 
 <img src="static/tvguide-logo.png" width="112" height="112" alt="TvGuide logo">
 
-TvGuide turns movies and episodes in selected Jellyfin libraries into scheduled Live TV channels. Open the guide to see what is airing, then tune in at the current point in the program. This source version targets Jellyfin Server **12.4** (plugin ABI `12.4.0.0`) and .NET 10.
+TvGuide turns movies and episodes in selected Jellyfin libraries into scheduled Live TV channels. Open the guide to see what is airing, then tune in at the current point in the program. This source version targets Jellyfin Server **10.11.8** (plugin ABI `10.11.8.0`) and .NET 9.
 
 Channels stream progressive H.264 video and stereo AAC audio over HLS. **Live subtitles and closed captions are unsupported.**
 
