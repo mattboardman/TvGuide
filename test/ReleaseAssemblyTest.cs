@@ -13,6 +13,19 @@ namespace Jellyfin.Plugin.TvGuide.Tests;
 public class ReleaseAssemblyTest
 {
     [Test]
+    public void ConfigurationPage_OpensTheEmbeddedHtmlRegisteredWithJellyfin()
+    {
+        // Page registration is independent of the running server and its configuration.
+        var plugin = (Plugin)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Plugin));
+        var page = plugin.GetPages().Single(p => p.Name == "TvGuide");
+        Assert.That(page.EmbeddedResourcePath, Is.EqualTo("TvGuide.Configuration.config.html"));
+        using var stream = typeof(Plugin).Assembly.GetManifestResourceStream(page.EmbeddedResourcePath!);
+        Assert.That(stream, Is.Not.Null, $"Missing embedded page {page.EmbeddedResourcePath}");
+        using var reader = new StreamReader(stream!);
+        Assert.That(reader.ReadToEnd(), Does.Contain("id=\"configPage\""));
+    }
+
+    [Test]
     public void PluginAndDeclaredPrivateAssemblies_LoadWithTheSupportedAbi()
     {
         var pluginAssembly = typeof(Jellyfin.Plugin.TvGuide.Plugin).Assembly;

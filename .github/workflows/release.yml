@@ -148,10 +148,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          git checkout -B main origin/main
+          # Validate against the tagged ABI even when main targets a newer server.
+          git show origin/main:manifest.json > manifest.base
 
           if jq -e --arg version "${PLUGIN_VERSION}" \
-              'any(.[0].versions[]; .version == $version)' manifest.json >/dev/null; then
+              'any(.[0].versions[]; .version == $version)' manifest.base >/dev/null; then
             echo "manifest.json already contains version ${PLUGIN_VERSION}; refusing to replace it" >&2
             exit 1
           fi
@@ -165,21 +166,22 @@ jobs:
              --arg url "${SOURCE_URL}" \
              --arg ts "${TIMESTAMP}" \
              --rawfile changelog "${RUNNER_TEMP}/release-notes.md" \
-             '.[0].versions = [{
+             '.[0].versions |= ([{
                 checksum: $checksum,
                 changelog: $changelog,
                 targetAbi: $abi,
                 sourceUrl: $url,
                 timestamp: $ts,
                 version: $version
-              }] + .[0].versions' \
-             manifest.json > manifest.tmp
-          mv manifest.tmp manifest.json
+              }] + . | sort_by(.version | split(".") | map(tonumber)) | reverse)' \
+             manifest.base > manifest.tmp
 
           bash scripts/verify-release-metadata.sh \
-            meta.json manifest.json MODULE.bazel paket.dependencies src/AssemblyInfo.cs \
+            meta.json manifest.tmp MODULE.bazel paket.dependencies src/AssemblyInfo.cs \
             --require-version "${PLUGIN_VERSION}"
 
+          git checkout -B main origin/main
+          mv manifest.tmp manifest.json
           git add manifest.json
           git commit -m "[tvguide][release] Update manifest for ${TAG}"
           git push origin main
