@@ -8,6 +8,14 @@
     "category": "Live TV",
     "versions": [
       {
+        "checksum": "b27917a4baf4c1f488b3e163b2c347f6",
+        "changelog": "Release v1.0.3.0",
+        "targetAbi": "10.11.8.0",
+        "sourceUrl": "https://github.com/mattboardman/TvGuide/releases/download/v1.0.3.0/10.11.8.0.-.TvGuide_1.0.3.0.zip",
+        "timestamp": "2026-12-11T15:20:13Z",
+        "version": "1.0.3.0"
+      },
+      {
         "checksum": "ae515dd12295aa65ea5e35f6a77647b6",
         "changelog": "Release v1.0.2.5",
         "targetAbi": "10.11.6.0",
