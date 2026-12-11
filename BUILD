@@ -7,7 +7,7 @@ csharp_library(
     name = "TvGuide",
     srcs = glob(["src/**/*.cs"]),
     resources = ["Configuration/config.html"],
-    target_frameworks = ["net9.0"],
+    target_frameworks = ["net10.0"],
     nullable = "enable",
     treat_warnings_as_errors = True,
     project_sdk = "web",
@@ -33,7 +33,7 @@ csharp_nunit_test(
         ":runtime_deps",
         "meta.json",
     ],
-    target_frameworks = ["net9.0"],
+    target_frameworks = ["net10.0"],
     nullable = "enable",
     treat_warnings_as_errors = True,
     project_sdk = "web",
@@ -82,7 +82,7 @@ genrule(
     outs = ["runtime_deps_out/OpenAI.dll", "runtime_deps_out/System.ClientModel.dll", "runtime_deps_out/System.Memory.Data.dll"],
     cmd = " && ".join([
         "cp $$(echo $(locations @paket.tvguide_deps//openai:files) | tr ' ' '\\n' | grep 'lib/net6.0/OpenAI.dll') $(location runtime_deps_out/OpenAI.dll)",
-        "cp $$(echo $(locations @paket.tvguide_deps//system.clientmodel:files) | tr ' ' '\\n' | grep 'lib/net9.0/System.ClientModel.dll') $(location runtime_deps_out/System.ClientModel.dll)",
-        "cp $$(echo $(locations @paket.tvguide_deps//system.memory.data:files) | tr ' ' '\\n' | grep 'lib/net9.0/System.Memory.Data.dll') $(location runtime_deps_out/System.Memory.Data.dll)",
+        "cp $$(echo $(locations @paket.tvguide_deps//system.clientmodel:files) | tr ' ' '\\n' | grep 'lib/net10.0/System.ClientModel.dll') $(location runtime_deps_out/System.ClientModel.dll)",
+        "cp $$(echo $(locations @paket.tvguide_deps//system.memory.data:files) | tr ' ' '\\n' | grep 'lib/net10.0/System.Memory.Data.dll') $(location runtime_deps_out/System.Memory.Data.dll)",
     ]),
 )

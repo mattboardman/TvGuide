@@ -101,6 +101,11 @@ jobs:
 
           zip -r "${ZIP_NAME}" "${STAGE_DIR}"
           CHECKSUM="$(md5sum "${ZIP_NAME}" | awk '{print $1}')"
+          if [[ -s "releases/${PLUGIN_VERSION}.md" ]]; then
+            cp "releases/${PLUGIN_VERSION}.md" "${RUNNER_TEMP}/release-notes.md"
+          else
+            echo "Release v${PLUGIN_VERSION}" > "${RUNNER_TEMP}/release-notes.md"
+          fi
 
           echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
           echo "checksum=${CHECKSUM}" >> "$GITHUB_OUTPUT"
@@ -129,6 +134,7 @@ jobs:
         with:
           tag_name: ${{ inputs.release_tag }}
           files: ${{ steps.artifact.outputs.zip_name }}
+          body_path: ${{ runner.temp }}/release-notes.md
           generate_release_notes: true
 
       - name: Update and verify manifest.json
@@ -158,7 +164,7 @@ jobs:
              --arg abi "${TARGET_ABI}" \
              --arg url "${SOURCE_URL}" \
              --arg ts "${TIMESTAMP}" \
-             --arg changelog "Release ${TAG}" \
+             --rawfile changelog "${RUNNER_TEMP}/release-notes.md" \
              '.[0].versions = [{
                 checksum: $checksum,
                 changelog: $changelog,
