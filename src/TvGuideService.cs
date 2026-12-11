@@ -1,71 +1,95 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using MediaBrowser.Common.Configuration;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
 using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Controller.LiveTv;
-using MediaBrowser.Controller.MediaEncoding;
+using MediaBrowser.Controller.Net;
 using MediaBrowser.Model.Dto;
 using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.LiveTv;
 using MediaBrowser.Model.MediaInfo;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
 namespace Jellyfin.Plugin.TvGuide;
 
 public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
 {
+    internal const string ServiceName = "TvGuide";
+
     private readonly ChannelManager _channelManager;
     private readonly ScheduleGenerator _scheduleGenerator;
-    private readonly IMediaEncoder _mediaEncoder;
     private readonly IServerApplicationHost _appHost;
-    private readonly IConfigurationManager _configurationManager;
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly HlsManager _hlsManager;
     private readonly ILoggerFactory _loggerFactory;
     private readonly ILogger<TvGuideService> _logger;
+    private readonly TvGuideOpenTokenRegistry _openTokens;
 
     public TvGuideService(
         ChannelManager channelManager,
         ScheduleGenerator scheduleGenerator,
-        IMediaEncoder mediaEncoder,
         IServerApplicationHost appHost,
-        IConfigurationManager configurationManager,
+        IHttpContextAccessor httpContextAccessor,
+        HlsManager hlsManager,
         ILoggerFactory loggerFactory,
         ILogger<TvGuideService> logger)
+        : this(
+            channelManager,
+            scheduleGenerator,
+            appHost,
+            httpContextAccessor,
+            hlsManager,
+            loggerFactory,
+            logger,
+            new TvGuideOpenTokenRegistry())
+    {
+    }
+
+    internal TvGuideService(
+        ChannelManager channelManager,
+        ScheduleGenerator scheduleGenerator,
+        IServerApplicationHost appHost,
+        IHttpContextAccessor httpContextAccessor,
+        HlsManager hlsManager,
+        ILoggerFactory loggerFactory,
+        ILogger<TvGuideService> logger,
+        TvGuideOpenTokenRegistry openTokens)
     {
         _channelManager = channelManager;
         _scheduleGenerator = scheduleGenerator;
-        _mediaEncoder = mediaEncoder;
         _appHost = appHost;
-        _configurationManager = configurationManager;
+        _httpContextAccessor = httpContextAccessor;
+        _hlsManager = hlsManager;
         _loggerFactory = loggerFactory;
         _logger = logger;
+        _openTokens = openTokens;
     }
 
-    public string Name => "TvGuide";
+    public string Name => ServiceName;
 
     public string HomePageUrl => string.Empty;
 
     public Task<IEnumerable<ChannelInfo>> GetChannelsAsync(CancellationToken cancellationToken)
-        => GetChannelsInternalAsync(cancellationToken);
-
-    private async Task<IEnumerable<ChannelInfo>> GetChannelsInternalAsync(CancellationToken cancellationToken)
     {
-        var channels = _channelManager.GetChannels();
-        await _channelManager.ClearPersistedChannelImagesAsync(channels, Name, cancellationToken).ConfigureAwait(false);
+        var channels = _channelManager.GetChannels(cancellationToken);
         _logger.LogInformation("TvGuide providing {Count} channels", channels.Count);
-        return channels;
+        return Task.FromResult<IEnumerable<ChannelInfo>>(channels);
     }
 
     public Task<IEnumerable<ProgramInfo>> GetProgramsAsync(
         string channelId, DateTime startDateUtc, DateTime endDateUtc, CancellationToken cancellationToken)
     {
-        var items = _channelManager.ResolveItemsForChannel(channelId);
+        cancellationToken.ThrowIfCancellationRequested();
+        var items = _channelManager.ResolveItemsForChannel(channelId, cancellationToken);
 
         if (items.Count == 0)
         {
@@ -77,10 +101,13 @@ public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
 
         while (currentWeekStart < endDateUtc)
         {
-            var schedule = _scheduleGenerator.GenerateWeekSchedule(channelId, items, currentWeekStart);
+            cancellationToken.ThrowIfCancellationRequested();
+            var schedule = _scheduleGenerator.GenerateWeekSchedule(channelId, items, currentWeekStart, cancellationToken);
             foreach (var slot in schedule)
             {
-                if (slot.EndUtc > startDateUtc && slot.StartUtc < endDateUtc)
+                cancellationToken.ThrowIfCancellationRequested();
+                if (slot.EndUtc > startDateUtc && slot.StartUtc < endDateUtc
+                    && (programs.Count == 0 || slot.StartUtc >= currentWeekStart))
                 {
                     programs.Add(SlotToProgramInfo(slot, channelId));
                 }
@@ -95,89 +122,173 @@ public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
     public Task<MediaSourceInfo> GetChannelStream(
         string channelId, string streamId, CancellationToken cancellationToken)
     {
-        return Task.FromResult(CreateManagedMediaSource(channelId));
+        // Jellyfin invokes this while building PlaybackInfo, before it opens the
+        // live stream.  Resolving the linear schedule here forces a full library
+        // and media-source scan on every playback-info request, which can make
+        // the client time out before it reaches the actual open transition.
+        // Stream metadata is wholly determined by the plugin configuration, so
+        // advertise the stable H.264/AAC stream shape without schedule-specific
+        // data.  The authorized open below resolves the schedule once, when it
+        // is actually needed to start the producer.
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(CreateAdvertisedMediaSource(channelId));
     }
 
     public Task<List<MediaSourceInfo>> GetChannelStreamMediaSources(
         string channelId, CancellationToken cancellationToken)
     {
-        return Task.FromResult(new List<MediaSourceInfo> { CreateManagedMediaSource(channelId) });
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(new List<MediaSourceInfo> { CreateAdvertisedMediaSource(channelId) });
     }
 
-    public async Task<ILiveStream> GetChannelStreamWithDirectStreamProvider(
+    public Task<ILiveStream> GetChannelStreamWithDirectStreamProvider(
         string channelId,
         string streamId,
         List<ILiveStream> currentLiveStreams,
         CancellationToken cancellationToken)
     {
-        var existing = string.IsNullOrEmpty(streamId)
-            ? null
-            : currentLiveStreams.FirstOrDefault(i => string.Equals(i.OriginalStreamId, streamId, StringComparison.OrdinalIgnoreCase));
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!_openTokens.TryConsume(
+                streamId,
+                out var boundChannelId,
+                out var mediaSourceId,
+                out var playbackMode)
+            || !string.Equals(boundChannelId, channelId, StringComparison.Ordinal))
+        {
+            throw new SecurityException(
+                "The TvGuide media-source open capability is invalid, expired, already used, or belongs to another channel.");
+        }
 
-        if (existing is not null && existing.EnableStreamSharing)
+        return OpenChannelStream(channelId, mediaSourceId, playbackMode, currentLiveStreams, cancellationToken);
+    }
+
+    internal Task<ILiveStream> OpenChannelStreamFromMediaSourceProvider(
+        string channelId,
+        string mediaSourceId,
+        TvGuidePlaybackMode playbackMode,
+        List<ILiveStream> currentLiveStreams,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return OpenChannelStream(channelId, mediaSourceId, playbackMode, currentLiveStreams, cancellationToken);
+    }
+
+    private async Task<ILiveStream> OpenChannelStream(
+        string channelId,
+        string mediaSourceId,
+        TvGuidePlaybackMode playbackMode,
+        List<ILiveStream> currentLiveStreams,
+        CancellationToken cancellationToken)
+    {
+        var publicApiBaseUrl = TvGuideApiUrl.GetPublicBaseUrl(_appHost, _httpContextAccessor);
+        var existing = FindReusableLiveStream(
+            channelId,
+            currentLiveStreams,
+            _hlsManager,
+            publicApiBaseUrl,
+            playbackMode);
+        if (existing is not null)
         {
             existing.ConsumerCount++;
             _logger.LogInformation(
-                "Reusing TvGuide live stream {StreamId} for {ChannelId}; consumer count is now {ConsumerCount}",
-                streamId,
+                "Reusing TvGuide HLS live stream {StreamId} for {ChannelId}; consumer count is now {ConsumerCount}",
+                existing.OriginalStreamId,
                 channelId,
                 existing.ConsumerCount);
             return existing;
         }
 
-        var slots = GetSlotsFromNow(channelId);
+        var slots = GetSlotsFromNow(channelId, cancellationToken);
         if (slots.Count == 0)
         {
             throw new InvalidOperationException($"No scheduled items found for channel {channelId}.");
         }
 
-        var seekSeconds = Math.Max(0, (DateTime.UtcNow - slots[0].StartUtc).TotalSeconds);
-        var liveStream = new TvGuideLiveStream(
+        var mediaSource = CreateManagedMediaSource(channelId, slots, mediaSourceId, playbackMode);
+        var liveStream = new TvGuideHlsLiveStream(
             channelId,
-            slots,
-            seekSeconds,
-            CreateManagedMediaSource(channelId, slots),
-            _mediaEncoder,
-            _appHost,
-            _configurationManager,
-            _loggerFactory.CreateLogger<TvGuideLiveStream>());
-        liveStream.OriginalStreamId = streamId ?? channelId;
+            mediaSource,
+            playbackMode,
+            _hlsManager,
+            _loggerFactory.CreateLogger<TvGuideHlsLiveStream>())
+        {
+            OriginalStreamId = channelId,
+        };
 
         _logger.LogInformation(
-            "Opening managed TvGuide live stream for {ChannelId} with {SlotCount} scheduled items",
+            "Opening managed TvGuide HLS live stream for {ChannelId} in {PlaybackMode} mode with {SlotCount} scheduled items",
             channelId,
+            playbackMode,
             slots.Count);
 
         await liveStream.Open(cancellationToken).ConfigureAwait(false);
         return liveStream;
     }
 
-    // Timer/recording methods — no-ops for virtual channels.
+    internal static ILiveStream? FindReusableLiveStream(
+        string channelId,
+        IEnumerable<ILiveStream> currentLiveStreams,
+        HlsManager hlsManager,
+        string publicApiBaseUrl,
+        TvGuidePlaybackMode playbackMode = TvGuidePlaybackMode.Progressive)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(publicApiBaseUrl);
+        var streamPathPrefix = $"{publicApiBaseUrl.TrimEnd('/')}/api/tvguide/hls/";
+        foreach (var candidate in currentLiveStreams)
+        {
+            if (candidate is TvGuideHlsLiveStream tvGuideStream
+                && string.Equals(tvGuideStream.ChannelId, channelId, StringComparison.Ordinal)
+                && tvGuideStream.PlaybackMode == playbackMode)
+            {
+                if (!candidate.EnableStreamSharing
+                    || !hlsManager.IsSessionAvailable(candidate.UniqueId))
+                {
+                    // Keep the object available for Jellyfin to close its existing
+                    // consumers, but never let a revoked capability be shared again.
+                    tvGuideStream.DisableStreamSharing();
+                    continue;
+                }
+
+                // MediaSourceManager serializes provider opens but clones the
+                // MediaSource after releasing that lock. Reusing only within the
+                // same public base avoids both cross-origin URLs and mutation races.
+                if (candidate.MediaSource.Path.StartsWith(streamPathPrefix, StringComparison.Ordinal))
+                {
+                    return candidate;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // TvGuide is a virtual linear stream, not a recorder. Explicitly fail
+    // timer mutations so Jellyfin never reports a recording as scheduled.
 
     public Task CancelTimerAsync(string timerId, CancellationToken cancellationToken)
-        => Task.CompletedTask;
+        => UnsupportedRecordingOperation(cancellationToken);
 
     public Task CancelSeriesTimerAsync(string timerId, CancellationToken cancellationToken)
-        => Task.CompletedTask;
+        => UnsupportedRecordingOperation(cancellationToken);
 
     public Task CreateTimerAsync(TimerInfo info, CancellationToken cancellationToken)
-        => Task.CompletedTask;
+        => UnsupportedRecordingOperation(cancellationToken);
 
     public Task CreateSeriesTimerAsync(SeriesTimerInfo info, CancellationToken cancellationToken)
-        => Task.CompletedTask;
+        => UnsupportedRecordingOperation(cancellationToken);
 
     public Task UpdateTimerAsync(TimerInfo updatedTimer, CancellationToken cancellationToken)
-        => Task.CompletedTask;
+        => UnsupportedRecordingOperation(cancellationToken);
 
     public Task UpdateSeriesTimerAsync(SeriesTimerInfo info, CancellationToken cancellationToken)
-        => Task.CompletedTask;
+        => UnsupportedRecordingOperation(cancellationToken);
 
     public Task<IEnumerable<TimerInfo>> GetTimersAsync(CancellationToken cancellationToken)
         => Task.FromResult(Enumerable.Empty<TimerInfo>());
 
     public Task<SeriesTimerInfo> GetNewTimerDefaultsAsync(
-        CancellationToken cancellationToken, ProgramInfo program = null)
-        => Task.FromResult(new SeriesTimerInfo());
+        CancellationToken cancellationToken, ProgramInfo? program = null)
+        => Task.FromException<SeriesTimerInfo>(CreateRecordingNotSupportedException(cancellationToken));
 
     public Task<IEnumerable<SeriesTimerInfo>> GetSeriesTimersAsync(CancellationToken cancellationToken)
         => Task.FromResult(Enumerable.Empty<SeriesTimerInfo>());
@@ -188,15 +299,52 @@ public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
     public Task ResetTuner(string id, CancellationToken cancellationToken)
         => Task.CompletedTask;
 
-    private MediaSourceInfo CreateManagedMediaSource(string channelId)
-        => CreateManagedMediaSource(channelId, GetSlotsFromNow(channelId));
+    private MediaSourceInfo CreateAdvertisedMediaSource(string channelId)
+        => CreateManagedMediaSource(
+            channelId,
+            Array.Empty<ScheduleSlot>(),
+            _openTokens.Issue(channelId),
+            TvGuidePlaybackMode.Progressive);
 
-    private MediaSourceInfo CreateManagedMediaSource(string channelId, IReadOnlyList<ScheduleSlot> slots)
+    internal MediaSourceInfo CreateManagedMediaSource(string channelId, IReadOnlyList<ScheduleSlot> slots)
+        => CreateManagedMediaSource(
+            channelId,
+            slots,
+            _openTokens.Issue(channelId),
+            TvGuidePlaybackMode.Progressive);
+
+    internal MediaSourceInfo CreateMediaSourceForProvider(
+        string channelId,
+        string mediaSourceId,
+        string openToken,
+        TvGuidePlaybackMode playbackMode = TvGuidePlaybackMode.Progressive)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(channelId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(mediaSourceId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(openToken);
+
+        var mediaSource = CreateManagedMediaSource(
+            channelId,
+            Array.Empty<ScheduleSlot>(),
+            mediaSourceId,
+            playbackMode);
+        mediaSource.OpenToken = openToken;
+        return mediaSource;
+    }
+
+    private MediaSourceInfo CreateManagedMediaSource(
+        string channelId,
+        IReadOnlyList<ScheduleSlot> slots,
+        string mediaSourceId,
+        TvGuidePlaybackMode playbackMode)
     {
         var config = Plugin.GetCurrentConfiguration();
         var videoBitrate = config.GetEffectiveVideoBitrateKbps() * 1000;
         var audioBitrate = config.GetEffectiveAudioBitrateKbps() * 1000;
+        var outputWidth = config.GetEffectiveOutputWidth();
+        var outputHeight = config.GetEffectiveOutputHeight();
         var outputFrameRate = TvGuideFfmpeg.GetOutputFrameRate(slots);
+        var publicApiBaseUrl = TvGuideApiUrl.GetPublicBaseUrl(_appHost, _httpContextAccessor);
 
         var mediaStreams = new List<MediaStream>
         {
@@ -205,11 +353,9 @@ public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
                 Type = MediaStreamType.Video,
                 Index = 0,
                 Codec = "h264",
-                Profile = "High",
-                Level = 41,
                 BitRate = videoBitrate,
-                Width = 1920,
-                Height = 1080,
+                Width = outputWidth,
+                Height = outputHeight,
                 AverageFrameRate = (float)outputFrameRate,
                 RealFrameRate = (float)outputFrameRate,
                 IsDefault = true,
@@ -231,48 +377,93 @@ public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
             },
         };
 
+        if (playbackMode == TvGuidePlaybackMode.DirectWithCaptions)
+        {
+            mediaStreams.Add(TvGuideSubtitleService.CreateLogicalMediaStream(
+                config.GetEffectiveClosedCaptionLanguage()));
+        }
+        else if (playbackMode == TvGuidePlaybackMode.TranscodeWithoutCaptions
+                 && IsGenericSubtitleRequest())
+        {
+            // Jellyfin Web 10.11 resolves a synthetic live subtitle through the
+            // first same-ID provider candidate before it enables the matching
+            // native HLS TextTrack. Keep an inert VTT stream on the fallback so
+            // that generic lookup succeeds without exposing a second live
+            // subtitle transport or adding captions to the fallback HLS master.
+            mediaStreams.Add(TvGuideSubtitleService.CreateWebSelectionBootstrapMediaStream(
+                config.GetEffectiveClosedCaptionLanguage(),
+                _hlsManager.GetOrCreateWebSubtitleSelectionBootstrapPath()));
+        }
+
+        var supportsDirectPlay = playbackMode != TvGuidePlaybackMode.TranscodeWithoutCaptions;
+        var supportsTranscoding = playbackMode != TvGuidePlaybackMode.DirectWithCaptions;
+
         return new MediaSourceInfo
         {
-            Id = channelId,
-            Path = string.Empty,
+            // Jellyfin places MediaSource.Id in its authenticated LiveStreams/Open
+            // token and passes it back as streamId. It must not be a predictable
+            // channel identifier because the host performs no plugin-specific
+            // authorization at that transition.
+            Id = mediaSourceId,
+            // The authorized ILiveStream.Open call replaces this placeholder
+            // with an opaque, registered stream URL before playback begins.
+            Path = $"{publicApiBaseUrl}/api/tvguide/hls/unopened/stream.m3u8",
             Protocol = MediaProtocol.Http,
             IsRemote = false,
             IsInfiniteStream = true,
             BufferMs = 0,
-            SupportsDirectPlay = false,
+            SupportsDirectPlay = supportsDirectPlay,
+            // Jellyfin deliberately rejects direct-stream for HTTP .m3u sources;
+            // direct play is the supported no-second-encode path for compatible clients.
             SupportsDirectStream = false,
-            SupportsTranscoding = true,
-            Container = "ts",
+            SupportsTranscoding = supportsTranscoding,
+            Container = "hls",
             RequiresOpening = true,
             RequiresClosing = true,
             SupportsProbing = false,
             IgnoreDts = true,
-            UseMostCompatibleTranscodingProfile = true,
+            // Let each Jellyfin client select its declared HLS segment container.
+            // Forcing the "most compatible" profile filters Jellyfin's profile list
+            // to MPEG-TS and prevents constrained clients from requesting fMP4.
+            UseMostCompatibleTranscodingProfile = false,
             MediaStreams = mediaStreams,
             DefaultAudioStreamIndex = 1,
             Bitrate = videoBitrate + audioBitrate,
             FallbackMaxStreamingBitrate = videoBitrate + audioBitrate,
-            AnalyzeDurationMs = 3000,
+            // The source is the plugin's known H.264/AAC HLS output and does not
+            // need Jellyfin's multi-second generic input analysis before it can
+            // request the first segment.
+            AnalyzeDurationMs = 100,
         };
     }
 
-    private List<ScheduleSlot> GetSlotsFromNow(string channelId)
+    private bool IsGenericSubtitleRequest()
     {
-        var items = _channelManager.ResolveItemsForChannel(channelId);
+        var path = _httpContextAccessor.HttpContext?.Request.Path.Value;
+        return path is not null
+            && path.StartsWith("/Videos/", StringComparison.OrdinalIgnoreCase)
+            && path.Contains("/Subtitles/", StringComparison.OrdinalIgnoreCase);
+    }
 
-        return _scheduleGenerator.GetSlotsFromNow(channelId, items, DateTime.UtcNow, 20);
+    private List<ScheduleSlot> GetSlotsFromNow(string channelId, CancellationToken cancellationToken)
+    {
+        var items = _channelManager.ResolveItemsForChannel(channelId, cancellationToken);
+
+        return _scheduleGenerator.GetSlotsFromNow(channelId, items, DateTime.UtcNow, 20, cancellationToken);
     }
 
     private ProgramInfo SlotToProgramInfo(ScheduleSlot slot, string channelId)
     {
         var item = slot.Item;
 
-        // Resolve the best image source: item itself, or parent series for episodes
-        string imagePath = item.PrimaryImagePath;
-        if (string.IsNullOrEmpty(imagePath) && item is Episode ep)
-        {
-            imagePath = ep.Series?.PrimaryImagePath;
-        }
+        var series = (item as Episode)?.Series;
+        var primary = item.PrimaryImagePath;
+        var backdrop = item.GetImagePath(ImageType.Backdrop);
+        var thumb = item.GetImagePath(ImageType.Thumb);
+        var preview = thumb ?? (item is Episode ? primary : null) ?? backdrop
+            ?? series?.GetImagePath(ImageType.Thumb) ?? series?.GetImagePath(ImageType.Backdrop)
+            ?? primary ?? series?.PrimaryImagePath;
+        var imagePath = primary ?? preview;
 
         if (string.IsNullOrEmpty(imagePath))
         {
@@ -293,6 +484,8 @@ public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
             OfficialRating = item.OfficialRating,
             CommunityRating = item.CommunityRating,
             ImagePath = imagePath,
+            ThumbImageUrl = preview,
+            BackdropImageUrl = backdrop ?? preview,
             HasImage = !string.IsNullOrEmpty(imagePath),
             IsMovie = item is Movie,
             IsSeries = item is Episode,
@@ -312,5 +505,14 @@ public class TvGuideService : ILiveTvService, ISupportsDirectStreamProvider
         }
 
         return program;
+    }
+
+    private static Task UnsupportedRecordingOperation(CancellationToken cancellationToken)
+        => Task.FromException(CreateRecordingNotSupportedException(cancellationToken));
+
+    private static Exception CreateRecordingNotSupportedException(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return new NotSupportedException("TvGuide virtual channels do not support recordings or timers.");
     }
 }

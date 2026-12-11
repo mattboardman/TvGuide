@@ -1,7 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -31,8 +28,8 @@ public class SuggestionController : ControllerBase
     }
 
     /// <summary>
-    /// Starts an async suggestion job. Returns immediately with status "running".
-    /// Client should poll GET /api/tvguide/suggestions for results.
+    /// Starts the single bounded suggestion job. If a job is already running, its
+    /// job ID is returned instead of starting another billable request.
     /// </summary>
     [HttpPost("suggestions")]
     public IActionResult StartSuggestions()
@@ -43,34 +40,100 @@ public class SuggestionController : ControllerBase
             return BadRequest(new { error = "OpenAI API key is not configured." });
         }
 
-        _suggestionService.StartAsync();
-        return Ok(new { status = "running" });
+        var start = _suggestionService.Start();
+        return Accepted(new
+        {
+            started = start.Started,
+            status = start.Job.Status,
+            jobId = start.Job.JobId,
+        });
     }
 
     /// <summary>
     /// Polls for suggestion results. Returns status + results when done.
     /// </summary>
     [HttpGet("suggestions")]
-    public IActionResult GetSuggestions()
+    public IActionResult GetSuggestions([FromQuery] Guid? jobId = null)
     {
-        var result = _suggestionService.GetResult();
+        var result = _suggestionService.GetResult(jobId);
 
         if (result is null)
         {
-            return Ok(new { status = "idle", suggestions = Array.Empty<ChannelSuggestion>() });
+            return jobId.HasValue
+                ? NotFound(new { error = "Suggestion job was not found." })
+                : Ok(new { status = SuggestionJobStatus.Idle, suggestions = Array.Empty<ChannelSuggestion>() });
         }
 
-        if (!result.IsCompleted)
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Cancels the active suggestion job.
+    /// </summary>
+    [HttpDelete("suggestions")]
+    public IActionResult CancelSuggestions([FromQuery] Guid? jobId = null)
+    {
+        return _suggestionService.Cancel(jobId)
+            ? Accepted(new { status = "cancelling" })
+            : NotFound(new { error = "A matching running suggestion job was not found." });
+    }
+
+    /// <summary>
+    /// Reports whether a key is stored without returning the key itself.
+    /// </summary>
+    [HttpGet("suggestions/settings")]
+    public IActionResult GetSuggestionSettings()
+    {
+        var config = Plugin.GetCurrentConfiguration();
+        return Ok(new
         {
-            return Ok(new { status = "running", suggestions = Array.Empty<ChannelSuggestion>() });
-        }
+            apiKeyConfigured = !string.IsNullOrWhiteSpace(config.OpenAiApiKey),
+            maxItemsPerJob = SuggestionService.MaxItemsPerJob,
+            itemsPerBatch = SuggestionService.ItemsPerBatch,
+        });
+    }
 
-        if (result.Error is not null)
+    /// <summary>
+    /// Replaces the stored OpenAI API key. Blank keys are deliberately rejected so
+    /// that leaving the masked field blank preserves the existing value.
+    /// </summary>
+    [HttpPut("suggestions/api-key")]
+    public IActionResult UpdateSuggestionApiKey([FromBody] SuggestionApiKeyRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.ApiKey))
         {
-            return Ok(new { status = "error", error = result.Error, suggestions = Array.Empty<ChannelSuggestion>() });
+            return BadRequest(new { error = "A non-blank OpenAI API key is required." });
         }
 
-        return Ok(new { status = "done", suggestions = result.Suggestions });
+        if (request.ApiKey.Trim().Length > 512)
+        {
+            return BadRequest(new { error = "The OpenAI API key is too long." });
+        }
+
+        var plugin = Plugin.Instance;
+        if (plugin is null)
+        {
+            return StatusCode(500, new { error = "Plugin not initialized." });
+        }
+
+        plugin.SetOpenAiApiKey(request.ApiKey);
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Explicitly removes the stored OpenAI API key.
+    /// </summary>
+    [HttpDelete("suggestions/api-key")]
+    public IActionResult ClearSuggestionApiKey()
+    {
+        var plugin = Plugin.Instance;
+        if (plugin is null)
+        {
+            return StatusCode(500, new { error = "Plugin not initialized." });
+        }
+
+        plugin.SetOpenAiApiKey(string.Empty);
+        return NoContent();
     }
 
     [HttpPost("reshuffle")]
@@ -92,4 +155,83 @@ public class SuggestionController : ControllerBase
 
         return Ok(new { epoch = plugin.Configuration.ScheduleEpoch });
     }
+}
+
+public sealed class SuggestionApiKeyRequest
+{
+    public string ApiKey { get; set; } = string.Empty;
+}
+
+[ApiController]
+[Route("api/tvguide/channels/{id:guid}/icon")]
+[Authorize(Policy = "RequiresElevation")]
+public sealed class ChannelIconController : ControllerBase
+{
+    private readonly ChannelManager _channels;
+    private readonly MediaBrowser.Controller.Drawing.IImageEncoder _encoder;
+
+    public ChannelIconController(ChannelManager channels, MediaBrowser.Controller.Drawing.IImageEncoder encoder)
+    {
+        _channels = channels;
+        _encoder = encoder;
+    }
+
+    [HttpGet]
+    public IActionResult Get(Guid id)
+    {
+        if (FindChannel(id) is null) return NotFound();
+        var path = ChannelManager.CustomIconPath(id);
+        return PhysicalFile(System.IO.File.Exists(path) ? path : ChannelManager.DefaultIcon(), "image/png");
+    }
+
+    [HttpPost]
+    [Consumes("image/png")]
+    [RequestSizeLimit(1048576)]
+    public async System.Threading.Tasks.Task<IActionResult> Upload(Guid id, System.Threading.CancellationToken token)
+    {
+        var channel = FindChannel(id);
+        if (channel is null) return NotFound();
+        var path = ChannelManager.CustomIconPath(id);
+        System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
+        var temporary = path + "." + Guid.NewGuid().ToString("N") + ".png";
+        try
+        {
+            await using (var output = System.IO.File.Create(temporary))
+            {
+                await Request.Body.CopyToAsync(output, token).ConfigureAwait(false);
+            }
+
+            using (var input = System.IO.File.OpenRead(temporary))
+            {
+                var header = new byte[24];
+                if (input.Read(header) != header.Length
+                    || !header.AsSpan(0, 8).SequenceEqual(new byte[] {137, 80, 78, 71, 13, 10, 26, 10})
+                    || System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(header.AsSpan(16)) != 640
+                    || System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(header.AsSpan(20)) != 360)
+                    return BadRequest("Expected a 640 × 360 PNG.");
+            }
+
+            try
+            {
+                var size = _encoder.GetImageSize(temporary);
+                if (size.Width != 640 || size.Height != 360) return BadRequest("Invalid thumbnail.");
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                return BadRequest("Unreadable thumbnail.");
+            }
+
+            System.IO.File.Move(temporary, path, true);
+            await _channels.ApplyCustomIconAsync(channel, path, token).ConfigureAwait(false);
+            return NoContent();
+        }
+        finally
+        {
+            System.IO.File.Delete(temporary);
+        }
+    }
+
+    private static CustomChannelDefinition? FindChannel(Guid id)
+        => Plugin.GetCurrentConfiguration().CustomChannels.Find(channel =>
+            Guid.TryParse(channel.Id, out var candidate) && candidate == id);
 }

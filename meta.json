@@ -4,9 +4,10 @@
   "description": "Virtual TV channels from library genres with weekly schedules",
   "overview": "Auto-generates TV channels by genre from your media library",
   "owner": "Atlas",
+  "imagePath": "tvguide-logo.png",
   "category": "Live TV",
-  "version": "1.0.0.0",
-  "targetAbi": "10.11.6.0",
+  "version": "1.0.3.0",
+  "targetAbi": "10.11.8.0",
   "status": "Active",
   "autoUpdate": false,
   "assemblies": [

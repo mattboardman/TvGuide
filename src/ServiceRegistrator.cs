@@ -1,3 +1,5 @@
+#nullable enable
+
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.LiveTv;
 using MediaBrowser.Controller.Plugins;
@@ -12,7 +14,11 @@ public class ServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddSingleton<ChannelManager>();
         serviceCollection.AddSingleton<ScheduleGenerator>();
         serviceCollection.AddSingleton<HlsManager>();
+        serviceCollection.AddSingleton<SubtitleNormalizer>();
+        serviceCollection.AddSingleton<TvGuideSubtitleService>();
         serviceCollection.AddSingleton<SuggestionService>();
-        serviceCollection.AddSingleton<ILiveTvService, TvGuideService>();
+        serviceCollection.AddSingleton<TvGuideService>();
+        serviceCollection.AddSingleton<ILiveTvService>(
+            serviceProvider => serviceProvider.GetRequiredService<TvGuideService>());
     }
 }

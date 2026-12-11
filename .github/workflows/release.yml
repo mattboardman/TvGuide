@@ -1,20 +1,36 @@
 name: Build & Release Plugin
 
 on:
-  push:
-    tags: ["v*.*"]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing release tag matching meta.json (for example v1.2.3.4)
+        required: true
+        type: string
+      manual_smoke_passed:
+        description: Confirm a local build of this exact tag passed plugin-load, guide-refresh, and playback smoke tests on the target ABI
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
+concurrency:
+  group: tvguide-release
+  cancel-in-progress: false
+
 jobs:
   build:
+    if: inputs.manual_smoke_passed
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout release tag
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag }}
+          fetch-depth: 0
 
       - name: Setup Bazel
         uses: bazel-contrib/setup-bazel@0.14.0
@@ -23,58 +39,118 @@ jobs:
           disk-cache: ${{ github.workflow }}
           repository-cache: true
 
-      - name: Build TvGuide and runtime deps
+      - name: Verify release metadata and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          bash scripts/verify-release-metadata.sh \
+            meta.json manifest.json MODULE.bazel paket.dependencies src/AssemblyInfo.cs
+
+          PLUGIN_VERSION="$(jq -er '.version' meta.json)"
+          if [[ "${RELEASE_TAG}" != "v${PLUGIN_VERSION}" ]]; then
+            echo "Release tag ${RELEASE_TAG} must match meta.json version v${PLUGIN_VERSION}" >&2
+            exit 1
+          fi
+          git fetch origin main
+          if git show origin/main:manifest.json | jq -e --arg version "${PLUGIN_VERSION}" \
+              'any(.[0].versions[]; .version == $version)' >/dev/null; then
+            echo "origin/main manifest.json already contains version ${PLUGIN_VERSION}" >&2
+            exit 1
+          fi
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "GitHub release ${RELEASE_TAG} already exists" >&2
+            exit 1
+          fi
+      - name: Test TvGuide
+        run: |
+          bazel test //:TvGuide_test //:release_metadata_test --test_output=errors
+
+      - name: Build TvGuide and runtime dependencies
         run: |
           bazel build //:TvGuide //:runtime_deps
 
-      - name: Prepare release artifact
+      - name: Prepare and verify release artifact
         id: artifact
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          # Pad to exactly 4 dotted parts (e.g. 1.0.1 -> 1.0.1.0)
-          IFS='.' read -ra PARTS <<< "${VERSION}"
-          while [ ${#PARTS[@]} -lt 4 ]; do PARTS+=("0"); done
-          PLUGIN_VERSION="${PARTS[0]}.${PARTS[1]}.${PARTS[2]}.${PARTS[3]}"
-          TARGET_ABI="10.11.6.0"
-
+          PLUGIN_VERSION="$(jq -er '.version' meta.json)"
+          TARGET_ABI="$(jq -er '.targetAbi' meta.json)"
           STAGE_DIR="TvGuide_${PLUGIN_VERSION}"
+          ZIP_NAME="${TARGET_ABI}.-.TvGuide_${PLUGIN_VERSION}.zip"
+
           mkdir -p "${STAGE_DIR}"
-          TVGUIDE_DLL=$(bazel cquery --output=files //:TvGuide 2>/dev/null | grep 'TvGuide\.dll$')
+          TVGUIDE_DLL="$(bazel cquery --output=files //:TvGuide | grep 'TvGuide\.dll$')"
           cp "${TVGUIDE_DLL}" "${STAGE_DIR}/"
           cp bazel-bin/runtime_deps_out/*.dll "${STAGE_DIR}/"
-          cp meta.json "${STAGE_DIR}/"
+          cp meta.json static/tvguide-logo.png static/tvguide-home-tile.png static/genres/*.png "${STAGE_DIR}/"
 
-          ZIP_NAME="${TARGET_ABI}.-.TvGuide_${PLUGIN_VERSION}.zip"
+          while IFS= read -r assembly; do
+            test -f "${STAGE_DIR}/${assembly}" || {
+              echo "Missing declared assembly: ${assembly}" >&2
+              exit 1
+            }
+          done < <(jq -er '.assemblies[]' meta.json)
+
+          STAGED_DLLS="$(find "${STAGE_DIR}" -maxdepth 1 -name '*.dll' -printf '%f\n' | sort)"
+          DECLARED_DLLS="$(jq -er '.assemblies[]' meta.json | sort)"
+          if [[ "${STAGED_DLLS}" != "${DECLARED_DLLS}" ]]; then
+            echo "Staged DLL closure differs from meta.json" >&2
+            diff <(printf '%s\n' "${DECLARED_DLLS}") <(printf '%s\n' "${STAGED_DLLS}") || true
+            exit 1
+          fi
+
           zip -r "${ZIP_NAME}" "${STAGE_DIR}"
-
-          CHECKSUM=$(md5sum "${ZIP_NAME}" | awk '{print $1}')
+          CHECKSUM="$(md5sum "${ZIP_NAME}" | awk '{print $1}')"
 
           echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
           echo "checksum=${CHECKSUM}" >> "$GITHUB_OUTPUT"
           echo "plugin_version=${PLUGIN_VERSION}" >> "$GITHUB_OUTPUT"
           echo "target_abi=${TARGET_ABI}" >> "$GITHUB_OUTPUT"
 
-      - name: Create GitHub Release
-        id: release
+      - name: Recheck release is unpublished
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGIN_VERSION: ${{ steps.artifact.outputs.plugin_version }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          git fetch origin main
+          if git show origin/main:manifest.json | jq -e --arg version "${PLUGIN_VERSION}" \
+              'any(.[0].versions[]; .version == $version)' >/dev/null; then
+            echo "origin/main manifest.json already contains version ${PLUGIN_VERSION}" >&2
+            exit 1
+          fi
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "GitHub release ${RELEASE_TAG} already exists" >&2
+            exit 1
+          fi
+
+      - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.release_tag }}
           files: ${{ steps.artifact.outputs.zip_name }}
           generate_release_notes: true
 
-      - name: Update manifest.json
+      - name: Update and verify manifest.json
         env:
           CHECKSUM: ${{ steps.artifact.outputs.checksum }}
           PLUGIN_VERSION: ${{ steps.artifact.outputs.plugin_version }}
           TARGET_ABI: ${{ steps.artifact.outputs.target_abi }}
           ZIP_NAME: ${{ steps.artifact.outputs.zip_name }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.release_tag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          git checkout origin/main -- manifest.json
+          git checkout -B main origin/main
 
-          TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          if jq -e --arg version "${PLUGIN_VERSION}" \
+              'any(.[0].versions[]; .version == $version)' manifest.json >/dev/null; then
+            echo "manifest.json already contains version ${PLUGIN_VERSION}; refusing to replace it" >&2
+            exit 1
+          fi
+
+          TIMESTAMP="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
           SOURCE_URL="${{ github.server_url }}/${{ github.repository }}/releases/download/${TAG}/${ZIP_NAME}"
 
           jq --arg checksum "${CHECKSUM}" \
@@ -90,9 +166,14 @@ jobs:
                 sourceUrl: $url,
                 timestamp: $ts,
                 version: $version
-              }] + .[0].versions' manifest.json > manifest.tmp && mv manifest.tmp manifest.json
+              }] + .[0].versions' \
+             manifest.json > manifest.tmp
+          mv manifest.tmp manifest.json
 
-          git checkout main
+          bash scripts/verify-release-metadata.sh \
+            meta.json manifest.json MODULE.bazel paket.dependencies src/AssemblyInfo.cs \
+            --require-version "${PLUGIN_VERSION}"
+
           git add manifest.json
-          git commit -m "Update manifest for ${GITHUB_REF_NAME}"
+          git commit -m "[tvguide][release] Update manifest for ${TAG}"
           git push origin main
