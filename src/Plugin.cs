@@ -3,6 +3,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using Google.Protobuf;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Plugins;
 using MediaBrowser.Model.Plugins;
@@ -17,6 +19,7 @@ public class Plugin : BasePlugin<TvGuideConfiguration>, IHasWebPages
     public Plugin(IApplicationPaths applicationPaths, IXmlSerializer xmlSerializer)
         : base(applicationPaths, xmlSerializer)
     {
+        Numbering = new ChannelNumberingStore(Path.ChangeExtension(ConfigurationFilePath, "numbering.json"));
         Instance = this;
 
         // Persist stable IDs for configurations created before custom channels had an
@@ -30,6 +33,8 @@ public class Plugin : BasePlugin<TvGuideConfiguration>, IHasWebPages
     }
 
     public static Plugin? Instance { get; private set; }
+
+    internal ChannelNumberingStore Numbering { get; }
 
     public static TvGuideConfiguration GetCurrentConfiguration()
         => Instance?.Configuration ?? new TvGuideConfiguration();
@@ -123,5 +128,54 @@ public class Plugin : BasePlugin<TvGuideConfiguration>, IHasWebPages
             Name = Name,
             EmbeddedResourcePath = GetType().Assembly.GetName().Name + ".Configuration.config.html",
         };
+    }
+}
+
+// Keep the protobuf settings alongside Jellyfin's XML configuration. Numbering
+// is read only for the dashboard and guide refresh, never on the playback path.
+internal sealed class ChannelNumberingStore(string path)
+{
+    public ChannelNumbering Read()
+    {
+        if (!File.Exists(path)) return new ChannelNumbering();
+        var settings = ChannelNumbering.Parser.ParseJson(File.ReadAllText(path));
+        Validate(settings);
+        return settings;
+    }
+
+    public void Save(ChannelNumbering settings)
+    {
+        Validate(settings);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var temporary = path + "." + Guid.NewGuid().ToString("N");
+        try
+        {
+            File.WriteAllText(temporary, JsonFormatter.Default.Format(settings));
+            File.Move(temporary, path, overwrite: true);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
+    }
+
+    private static void Validate(ChannelNumbering settings)
+    {
+        if (settings.StartingNumber <= 0)
+            throw new ArgumentException("The starting channel number must be positive.");
+        if (settings.GenreNumbers.Keys.Any(string.IsNullOrWhiteSpace))
+            throw new ArgumentException("A channel number requires a genre name.");
+        if (settings.CustomNumbers.Keys.Any(key =>
+                !Guid.TryParseExact(key, "N", out var id) || id == Guid.Empty || key != id.ToString("N")))
+            throw new ArgumentException("Invalid custom channel ID.");
+
+        var assigned = new HashSet<int>();
+        foreach (var number in settings.GenreNumbers.Values.Concat(settings.CustomNumbers.Values))
+        {
+            if (number <= 0)
+                throw new ArgumentException("Fixed channel numbers must be positive.");
+            if (!assigned.Add(number))
+                throw new ArgumentException($"Channel number {number} is assigned more than once.");
+        }
     }
 }

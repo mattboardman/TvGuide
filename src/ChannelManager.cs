@@ -103,7 +103,40 @@ public class ChannelManager
     }
 
     public List<ChannelInfo> GetChannels(CancellationToken cancellationToken = default)
-        => GetSnapshot(cancellationToken).Channels.ToList();
+        => GetChannels(Plugin.Instance?.Numbering.Read() ?? new ChannelNumbering(), cancellationToken);
+
+    internal List<ChannelInfo> GetChannels(ChannelNumbering numbering, CancellationToken cancellationToken = default)
+    {
+        // Only published channels occupy numbers. Reserve every fixed number
+        // first, including those of custom channels later in the lineup.
+        var channels = GetSnapshot(cancellationToken).Channels;
+        var reserved = new HashSet<long>();
+        foreach (var channel in channels)
+        {
+            if (channel.FixedNumber(numbering) is int number) reserved.Add(number);
+        }
+
+        // A start at int.MaxValue must not wrap the next automatic number.
+        long next = numbering.StartingNumber;
+        var result = new List<ChannelInfo>(channels.Count);
+        foreach (var channel in channels)
+        {
+            while (reserved.Contains(next)) next++;
+            long number = channel.FixedNumber(numbering) ?? next++;
+            result.Add(new ChannelInfo
+            {
+                Id = channel.Id,
+                Name = channel.Name,
+                Number = number.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                ChannelType = ChannelType.TV,
+                ChannelGroup = channel.IsCustom ? "TvGuide Custom" : "TvGuide",
+                HasImage = true,
+                ImagePath = channel.ImagePath,
+            });
+        }
+
+        return result;
+    }
 
     internal static string DefaultIcon(string? genre = null)
     {
@@ -358,12 +391,11 @@ public class ChannelManager
             return comparison != 0 ? comparison : StringComparer.Ordinal.Compare(left, right);
         });
 
-        var channels = new List<ChannelInfo>();
+        var channels = new List<Channel>();
         var itemsByGenre = new Dictionary<string, IReadOnlyList<BaseItem>>(StringComparer.Ordinal);
         var itemsByChannelId = new Dictionary<string, IReadOnlyList<BaseItem>>(StringComparer.Ordinal);
         var aliases = new Dictionary<string, string>(StringComparer.Ordinal);
         var ambiguousAliases = new HashSet<string>(StringComparer.Ordinal);
-        int channelNumber = 1;
 
         foreach (var genre in genres)
         {
@@ -407,7 +439,7 @@ public class ChannelManager
             var displayName = !string.IsNullOrWhiteSpace(genreOverride?.DisplayName)
                 ? genreOverride.DisplayName
                 : genre;
-            channels.Add(CreateChannel(channelId, displayName, channelNumber++, "TvGuide", DefaultIcon(genre)));
+            channels.Add(new Channel(channelId, displayName, DefaultIcon(genre), genre));
         }
 
         foreach (var custom in config.CustomChannels)
@@ -446,8 +478,7 @@ public class ChannelManager
 
             AddMigrationAlias(aliases, ambiguousAliases, LegacyCustomChannelToId(custom.Name), channelId);
             var icon = Plugin.Instance is null ? null : CustomIconPath(Guid.Parse(custom.Id));
-            channels.Add(CreateChannel(channelId, custom.Name, channelNumber++, "TvGuide Custom",
-                File.Exists(icon) ? icon : DefaultIcon()));
+            channels.Add(new Channel(channelId, custom.Name, File.Exists(icon) ? icon : DefaultIcon(), custom.Id, IsCustom: true));
         }
 
         foreach (var ambiguousAlias in ambiguousAliases)
@@ -581,28 +612,20 @@ public class ChannelManager
         return false;
     }
 
-    private static ChannelInfo CreateChannel(
-        string id,
-        string name,
-        int channelNumber,
-        string group,
-        string imagePath)
-        => new()
+    private sealed record Channel(string Id, string Name, string ImagePath, string Key, bool IsCustom = false)
+    {
+        public int? FixedNumber(ChannelNumbering numbering)
         {
-            Id = id,
-            Name = name,
-            Number = channelNumber.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            ChannelType = ChannelType.TV,
-            ChannelGroup = group,
-            HasImage = true,
-            ImagePath = imagePath,
-        };
+            var numbers = IsCustom ? numbering.CustomNumbers : numbering.GenreNumbers;
+            return numbers.TryGetValue(Key, out var number) ? number : null;
+        }
+    }
 
     private sealed record ChannelSnapshot(
         string Revision,
         DateTime ExpiresUtc,
         IReadOnlyList<string> Genres,
-        IReadOnlyList<ChannelInfo> Channels,
+        IReadOnlyList<Channel> Channels,
         IReadOnlyDictionary<string, IReadOnlyList<BaseItem>> ItemsByGenre,
         IReadOnlyDictionary<string, IReadOnlyList<BaseItem>> ItemsByChannelId,
         IReadOnlyDictionary<string, string> Aliases)
@@ -612,7 +635,7 @@ public class ChannelManager
                 revision,
                 expiresUtc,
                 Array.Empty<string>(),
-                Array.Empty<ChannelInfo>(),
+                Array.Empty<Channel>(),
                 new Dictionary<string, IReadOnlyList<BaseItem>>(StringComparer.Ordinal),
                 new Dictionary<string, IReadOnlyList<BaseItem>>(StringComparer.Ordinal),
                 new Dictionary<string, string>(StringComparer.Ordinal));

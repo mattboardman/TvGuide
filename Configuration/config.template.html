@@ -78,8 +78,14 @@
                     <br />
 
                     <h2>Channels</h2>
-                    <div class="fieldDescription">Genre channels are auto-generated from your library. Custom channels are manually curated. Expand a channel to manage its content.</div>
-                    <br />
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="startingNumber" min="1" max="2147483647" step="1" required label="Starting channel number" aria-describedby="numberingHelp" />
+                        <div class="fieldDescription" id="numberingHelp">
+                            Choose a starting number outside the range used by your other TV sources.
+                            Leave a channel’s number blank for automatic numbering or enter a fixed number.
+                            TvGuide skips fixed numbers. After saving, run <strong>Refresh Guide</strong> in Scheduled Tasks.
+                        </div>
+                    </div>
                     <div id="channelsList"></div>
                     <button is="emby-button" type="button" id="addChannelBtn" class="raised"><span>Add Channel</span></button>
                     <br /><br />
@@ -115,7 +121,7 @@
                     <br /><br />
 
                     <div>
-                        <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+                        <button is="emby-button" type="submit" id="saveConfig" class="raised button-submit block" disabled><span>Save</span></button>
                     </div>
                 </form>
             </div>
@@ -156,6 +162,26 @@
             }
             .channelHeader input[type="text"]::placeholder {
                 color: rgba(255,255,255,0.3);
+            }
+            #startingNumber {
+                max-width: 12em;
+            }
+            .channelHeader .channelNumber {
+                font-weight: normal;
+            }
+            .channelNumber input {
+                width: 8em;
+                padding: 0.4em;
+                background: transparent;
+                color: inherit;
+                border: 1px solid currentColor;
+                border-radius: 3px;
+                font: inherit;
+                font-variant-numeric: tabular-nums;
+            }
+            .channelNumber input::placeholder {
+                color: inherit;
+                opacity: 0.8;
             }
             .channelTypeBadge {
                 font-size: 0.7em;
@@ -480,6 +506,8 @@
                 libraryItems: null
             };
 
+            // @numbering-editor
+
             for (var bitrate = 1000; bitrate <= TvGuideConfig.limits.videoMax; bitrate += 1000) {
                 TvGuideConfig.videoOptions.push(bitrate);
             }
@@ -669,7 +697,7 @@
                 container.innerHTML = '';
 
                 // Genre channels
-                TvGuideConfig.discoveredGenres.forEach(function (genre) {
+                channelNumbers.genres(TvGuideConfig.discoveredGenres).forEach(function (genre) {
                     container.appendChild(buildGenreChannelCard(genre));
                 });
 
@@ -712,6 +740,7 @@
                 badge.className = 'channelTypeBadge genre';
                 badge.textContent = 'genre';
                 header.appendChild(badge);
+                header.appendChild(channelNumbers.field('genre', genre, genre));
 
                 // Content toggle
                 var contentBtn = document.createElement('button');
@@ -935,6 +964,7 @@
                 badge.className = 'channelTypeBadge custom';
                 badge.textContent = 'custom';
                 header.appendChild(badge);
+                header.appendChild(channelNumbers.field('custom', channel.Id, channel.Name));
 
                 // Content toggle
                 var contentBtn = document.createElement('button');
@@ -1642,12 +1672,14 @@
             document.querySelector('.configPage')
                 .addEventListener('pageshow', function () {
                     Dashboard.showLoadingMsg();
+                    document.getElementById('saveConfig').disabled = true;
 
                     Promise.all([
                         ApiClient.getPluginConfiguration(TvGuideConfig.pluginId),
                         loadGenres(),
                         loadSourceLibraries(),
-                        loadSuggestionSettings()
+                        loadSuggestionSettings(),
+                        channelNumbers.load()
                     ]).then(function (results) {
                         var config = results[0];
 
@@ -1682,14 +1714,21 @@
                         renderSourceLibraries();
                         renderChannels();
 
+                        document.getElementById('saveConfig').disabled = false;
                         Dashboard.hideLoadingMsg();
+                    }).catch(function () {
+                        Dashboard.hideLoadingMsg();
+                        Dashboard.alert('Could not load TvGuide settings. Reload this page before saving.');
                     });
                 });
 
             document.querySelector('.configForm')
                 .addEventListener('submit', function (e) {
                     e.preventDefault();
+                    if (document.getElementById('saveConfig').disabled) return false;
                     if (decodingIcons) { Dashboard.alert('Wait for the icon preview to load.'); return false; }
+                    var saveNumbers = channelNumbers.prepareSave();
+                    if (!saveNumbers) return false;
                     var validationError = validateCustomChannelNames();
                     if (validationError) {
                         Dashboard.alert(validationError);
@@ -1701,6 +1740,7 @@
                     });
                     Dashboard.showLoadingMsg();
                     var replacementApiKey = document.getElementById('openAiApiKey').value.trim();
+                    var savingNumbers = false;
 
                     ApiClient.getPluginConfiguration(TvGuideConfig.pluginId).then(function (config) {
                         config.VideoBitrateKbps = clampInteger(
@@ -1735,6 +1775,9 @@
                         config.SubtitleMode = document.getElementById('subtitleMode').value;
 
                         return ApiClient.updatePluginConfiguration(TvGuideConfig.pluginId, config).then(async function (result) {
+                            savingNumbers = true;
+                            await saveNumbers();
+                            savingNumbers = false;
                             await savePendingIcons();
                             return result;
                         });
@@ -1755,7 +1798,9 @@
                         Dashboard.processPluginConfigurationUpdateResult(result);
                     }).catch(function () {
                         Dashboard.hideLoadingMsg();
-                        Dashboard.alert('Could not finish saving the configuration or channel icons. Your pending icons can be retried with Save.');
+                        Dashboard.alert(savingNumbers
+                            ? 'The channel list was saved, but channel numbers could not be confirmed. Select Save to retry.'
+                            : 'Could not finish saving the configuration or channel icons. Your pending icons can be retried with Save.');
                     });
 
                     return false;

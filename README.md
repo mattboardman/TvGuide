@@ -76,6 +76,16 @@ Custom channels can contain movies, individual episodes, or all eligible episode
 - Expand "Content" to search for and add Movies or Series
 - Remove items with the X button
 
+### Channel numbers
+
+Set **Starting channel number** to the first number you want TvGuide to use. For example, if another TV source uses 1–100, choose **125**. The default is **1**. TvGuide does not check numbers used by other sources.
+
+Leave **Number** blank for automatic numbering, or enter a positive whole number to keep a genre or custom channel at a fixed position. You can set it as soon as you add a channel. Each fixed number must be unique within TvGuide, including assignments on disabled channels. Clear the field to return to automatic numbering.
+
+TvGuide reserves fixed numbers for channels that appear in the guide, then numbers the remaining genre channels alphabetically, followed by custom channels in list order. With a start of **125** and a custom channel fixed at **126**, the first two automatic channels get **125** and **127**. A fixed number can be below the starting number.
+
+Click **Save** and run **Refresh Guide** in Jellyfin’s scheduled tasks. Renumbering keeps channel IDs and program schedules intact. When backing up the plugin configuration, include `TvGuide.numbering.json` alongside `TvGuide.xml` if present.
+
 ### Library
 
 Click **Show Library** to browse all Movies and Series with their current channel assignments. Click any item to expand checkboxes for assigning/unassigning it to channels.
@@ -125,7 +135,7 @@ From the Atlas repository root (`/opt/atlas`):
 
 ```sh
 bazel build //packages/jellyfin/TvGuide:TvGuide //packages/jellyfin/TvGuide:runtime_deps
-bazel test //packages/jellyfin/TvGuide:TvGuide_test //packages/jellyfin/TvGuide:release_metadata_test
+bazel test //packages/jellyfin/TvGuide:TvGuide_test //packages/jellyfin/TvGuide:release_metadata_test //packages/jellyfin/TvGuide:numbering_types_typecheck_test
 ```
 
 Use `bazel cquery --output=files //packages/jellyfin/TvGuide:TvGuide` to locate the compiled DLL.
@@ -134,7 +144,7 @@ The `packages/jellyfin/TvGuide` directory is also synchronized to the standalone
 
 ```sh
 bazel build //:TvGuide //:runtime_deps
-bazel test //:TvGuide_test //:release_metadata_test
+bazel test //:TvGuide_test //:release_metadata_test //:numbering_types_typecheck_test
 ```
 
 Use `bazel cquery --output=files //:TvGuide` to locate the standalone DLL. The private runtime dependencies are in `bazel-bin/runtime_deps_out/`.
@@ -196,7 +206,7 @@ For an Atlas build, query `//packages/jellyfin/TvGuide:TvGuide` for `TVGUIDE_DLL
 4. Update the canonical `targetAbi` in `meta.json`. The release workflow and Nix package derive it from that file.
 5. Verify the Atlas build and tests:
    ```sh
-   bazel test //packages/jellyfin/TvGuide:TvGuide_test //packages/jellyfin/TvGuide:release_metadata_test
+   bazel test //packages/jellyfin/TvGuide:TvGuide_test //packages/jellyfin/TvGuide:release_metadata_test //packages/jellyfin/TvGuide:numbering_types_typecheck_test
    bazel build //packages/jellyfin/TvGuide:TvGuide //packages/jellyfin/TvGuide:runtime_deps
    ```
 
@@ -204,7 +214,7 @@ For an Atlas build, query `//packages/jellyfin/TvGuide:TvGuide` for `TVGUIDE_DLL
 
 `meta.json` is the canonical plugin version and Jellyfin target ABI. `MODULE.bazel` must repeat the version for standalone Bzlmod, and `release_metadata_test` verifies that value plus every Jellyfin Paket package remains aligned. The Nix package, install directory, release archive, and workflow derive their values from `meta.json`.
 
-Before publishing, build and manually install the DLL set from the exact commit you will tag, then verify plugin load, guide refresh, and playback on the target Jellyfin ABI. Create the matching four-component tag only after that candidate passes, then run **Build & Release Plugin** manually with the smoke-test confirmation. The workflow checks out the selected release ref, requires its name to match the version in `meta.json`, reruns both Bazel tests, verifies the staged DLL closure, publishes the archive, and writes a complete version entry to `manifest.json`. A repository-wide release lock plus checks against the current `main` manifest and existing GitHub release prevent normal retries from replacing a published version.
+Before publishing, build and manually install the DLL set from the exact commit you will tag, then verify plugin load, guide refresh, and playback on the target Jellyfin ABI. Create the matching four-component tag only after that candidate passes, then run **Build & Release Plugin** manually with the smoke-test confirmation. The workflow checks out the selected release ref, requires its name to match the version in `meta.json`, reruns the Bazel tests, verifies the staged DLL closure, publishes the archive, and writes a complete version entry to `manifest.json`. A repository-wide release lock plus checks against the current `main` manifest and existing GitHub release prevent normal retries from replacing a published version.
 
 The catalog URL points at the standalone release repository, not the Atlas monorepo. The monorepo copy of `manifest.json` is synchronized with its published, artifact-backed entries; before a repository's first successful release its `versions` array can be empty and is not yet an installable catalog.
 

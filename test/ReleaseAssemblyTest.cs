@@ -22,7 +22,12 @@ public class ReleaseAssemblyTest
         using var stream = typeof(Plugin).Assembly.GetManifestResourceStream(page.EmbeddedResourcePath!);
         Assert.That(stream, Is.Not.Null, $"Missing embedded page {page.EmbeddedResourcePath}");
         using var reader = new StreamReader(stream!);
-        Assert.That(reader.ReadToEnd(), Does.Contain("id=\"configPage\""));
+        var html = reader.ReadToEnd();
+        Assert.That(html, Does.Contain("id=\"configPage\""));
+        Assert.That(html, Does.Contain("id=\"startingNumber\""));
+        Assert.That(html, Does.Contain("api/tvguide/channel-numbering"));
+        // Jellyfin Web substitutes translation keys before executing scripts.
+        Assert.That(html, Does.Not.Contain("${"));
     }
 
     [Test]

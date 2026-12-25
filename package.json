@@ -1,0 +1,12 @@
+{
+  "name": "tvguide",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@bufbuild/protobuf": "2.6.3"
+  },
+  "devDependencies": {
+    "@bufbuild/protoc-gen-es": "2.6.3",
+    "typescript": "5.7.2"
+  }
+}

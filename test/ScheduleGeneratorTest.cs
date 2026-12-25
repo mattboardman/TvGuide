@@ -650,6 +650,59 @@ public class ChannelManagerTest
     }
 
     [Test]
+    public void ChannelNumbers_ReserveVisibleOverridesBeforeAssigningAutomaticNumbers()
+    {
+        var folder = new Folder { Id = Guid.NewGuid() };
+        var movie = new MediaSourceMovie
+        {
+            Id = Guid.NewGuid(),
+            Genres = new[] { "Drama", "Comedy", "Action", "Hidden" },
+        };
+        var custom = new CustomChannelDefinition
+        {
+            Id = Guid.NewGuid().ToString("N"),
+            Name = "Favorites",
+            ItemIds = new() { movie.Id.ToString("N") },
+        };
+        var empty = new CustomChannelDefinition { Id = Guid.NewGuid().ToString("N"), Name = "Empty" };
+        var config = new TvGuideConfiguration
+        {
+            AllowedSourceLibraryIds = new() { folder.Id.ToString("N") },
+            GenreOverrides = new()
+            {
+                new() { Genre = "Comedy", DisplayName = "Laughs" },
+                new() { Genre = "Hidden", Enabled = false },
+            },
+            CustomChannels = new() { empty, custom },
+        };
+        var library = TestLibraryManagerProxy.Create(new BaseItem[] { movie }, folder);
+        var manager = new ChannelManager(library.Interface, NullLogger<ChannelManager>.Instance,
+            () => config, () => DateTime.UnixEpoch);
+        var original = manager.GetChannels();
+        Assert.That(original.Select(c => c.Name), Is.EqualTo(new[] { "Action", "Laughs", "Drama", "Favorites" }));
+        Assert.That(original.Select(c => c.Number), Is.EqualTo(new[] { "1", "2", "3", "4" }));
+
+        var numbering = new ChannelNumbering { StartingNumber = 125 };
+        Assert.That(manager.GetChannels(numbering).Select(c => c.Number), Is.EqualTo(new[] { "125", "126", "127", "128" }));
+        numbering.GenreNumbers["Comedy"] = 130;
+        numbering.GenreNumbers["Hidden"] = 125;
+        numbering.CustomNumbers[empty.Id] = 127;
+        numbering.CustomNumbers[custom.Id] = 126;
+        var numbered = manager.GetChannels(numbering);
+        Assert.That(numbered.Select(c => c.Number), Is.EqualTo(new[] { "125", "130", "127", "126" }));
+        Assert.That(numbered.Select(c => c.Id), Is.EqualTo(original.Select(c => c.Id)));
+        Assert.That(original.First().Number, Is.EqualTo("1"));
+        Assert.That(library.GetItemListCalls, Is.EqualTo(1));
+
+        custom.Name = "Renamed";
+        numbering.GenreNumbers.Remove("Comedy");
+        numbering.StartingNumber = int.MaxValue;
+        var renamed = manager.GetChannels(numbering);
+        Assert.That(renamed.Select(c => c.Number), Is.EqualTo(new[] { "2147483647", "2147483648", "2147483649", "126" }));
+        Assert.That(renamed.Last().Name, Is.EqualTo("Renamed"));
+    }
+
+    [Test]
     public void ChannelSnapshot_EmptySourceAllowListDoesNotScanOrExposeMedia()
     {
         var config = new TvGuideConfiguration();

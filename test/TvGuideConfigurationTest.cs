@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text.Json;
 using NUnit.Framework;
@@ -9,6 +10,47 @@ namespace Jellyfin.Plugin.TvGuide.Tests;
 [TestFixture]
 public class TvGuideConfigurationTest
 {
+    [Test]
+    public void ChannelNumbering_RoundTripsAndRejectsInvalidEditsBeforeReplacingTheFile()
+    {
+        var directory = Environment.GetEnvironmentVariable("TEST_TMPDIR") ?? TestContext.CurrentContext.WorkDirectory;
+        var path = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".numbering.json");
+        var store = new ChannelNumberingStore(path);
+        Assert.That(store.Read().StartingNumber, Is.EqualTo(1));
+        var id = Guid.NewGuid().ToString("N");
+        var settings = new ChannelNumbering { StartingNumber = 125 };
+        settings.GenreNumbers["Action & Adventure"] = 150;
+        settings.CustomNumbers[id] = 125;
+        try
+        {
+            store.Save(settings);
+            Assert.That(new ChannelNumberingStore(path).Read(), Is.EqualTo(settings));
+
+            foreach (var number in new[] { 0, -1 })
+            {
+                Assert.Throws<ArgumentException>(() => store.Save(new ChannelNumbering { StartingNumber = number }));
+                var invalid = settings.Clone();
+                invalid.GenreNumbers["Comedy"] = number;
+                Assert.Throws<ArgumentException>(() => store.Save(invalid));
+            }
+
+            var duplicate = settings.Clone();
+            duplicate.CustomNumbers[id] = 150;
+            Assert.Throws<ArgumentException>(() => store.Save(duplicate));
+            var malformed = settings.Clone();
+            malformed.CustomNumbers["Favorites"] = 180;
+            Assert.Throws<ArgumentException>(() => store.Save(malformed));
+            Assert.That(store.Read(), Is.EqualTo(settings));
+
+            store.Save(new ChannelNumbering());
+            Assert.That(store.Read(), Is.EqualTo(new ChannelNumbering()));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     [Test]
     public void DirectPlaySidecar_IsEnabledByDefault()
     {

@@ -84,7 +84,7 @@ if [[ -n "$required_manifest_version" ]]; then
 fi
 
 mapfile -t assemblies < <(jq -er '.assemblies[]' "$meta_json" | sort -u)
-required_assemblies=(OpenAI.dll System.ClientModel.dll System.Memory.Data.dll TvGuide.dll)
+required_assemblies=(Google.Protobuf.dll OpenAI.dll System.ClientModel.dll System.Memory.Data.dll TvGuide.dll)
 if [[ "${assemblies[*]}" != "${required_assemblies[*]}" ]]; then
   echo "meta.json assemblies are incomplete or unexpected: ${assemblies[*]}" >&2
   exit 1

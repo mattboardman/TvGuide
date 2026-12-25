@@ -1,4 +1,8 @@
 using System;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+using Google.Protobuf;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -160,6 +164,42 @@ public class SuggestionController : ControllerBase
 public sealed class SuggestionApiKeyRequest
 {
     public string ApiKey { get; set; } = string.Empty;
+}
+
+[ApiController]
+[Route("api/tvguide/channel-numbering")]
+[Authorize(Policy = "RequiresElevation")]
+public sealed class ChannelNumberingController : ControllerBase
+{
+    [HttpGet]
+    public IActionResult Get()
+    {
+        var settings = Plugin.Instance!.Numbering.Read();
+        return Content(JsonFormatter.Default.Format(settings), "application/json");
+    }
+
+    [HttpPut]
+    [Consumes("application/json")]
+    [RequestSizeLimit(1048576)]
+    public async Task<IActionResult> Update(CancellationToken token)
+    {
+        using var reader = new StreamReader(Request.Body);
+        var json = await reader.ReadToEndAsync(token).ConfigureAwait(false);
+        try
+        {
+            var settings = ChannelNumbering.Parser.ParseJson(json);
+            Plugin.Instance!.Numbering.Save(settings);
+            return NoContent();
+        }
+        catch (Exception ex) when (ex is InvalidProtocolBufferException or InvalidJsonException)
+        {
+            return BadRequest("Invalid channel numbering settings.");
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
 }
 
 [ApiController]

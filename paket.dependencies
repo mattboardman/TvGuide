@@ -3,6 +3,7 @@ group tvguide_deps
     storage: none
     source https://api.nuget.org/v3/index.json
 
+    nuget Google.Protobuf 3.33.6
     nuget Jellyfin.Controller 12.4.0
     nuget Jellyfin.Model 12.4.0
     nuget Jellyfin.Extensions 12.4.0

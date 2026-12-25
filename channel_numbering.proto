@@ -1,0 +1,14 @@
+syntax = "proto2";
+
+package atlas.tvguide;
+
+option csharp_namespace = "Jellyfin.Plugin.TvGuide";
+
+// Only fixed assignments are stored. Automatic numbers follow the guide lineup.
+message ChannelNumbering {
+  optional int32 starting_number = 1 [default = 1];
+  // Original library genre, independent of the channel's display name.
+  map<string, int32> genre_numbers = 2;
+  // Persisted custom channel GUID in lowercase N format.
+  map<string, int32> custom_numbers = 3;
+}

@@ -64,7 +64,7 @@ jobs:
           fi
       - name: Test TvGuide
         run: |
-          bazel test //:TvGuide_test //:release_metadata_test --test_output=errors
+          bazel test //:TvGuide_test //:release_metadata_test //:numbering_types_typecheck_test --test_output=errors
 
       - name: Build TvGuide and runtime dependencies
         run: |
